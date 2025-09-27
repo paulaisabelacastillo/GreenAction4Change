@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenAction4Change</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand" aria-label="Ir al inicio">
+      <img src="img/logo.png" alt="Logo GreenAction4Change" class="logo">
+      <span class="brand-name">GreenAction4Change</span>
+    </a>
+
+    <button class="burger" aria-label="Abrir menú" onclick="toggleMenu()">☰</button>
+    <div id="navLinks" class="links">
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#retos">Retos</a>
+      <a href="#arbol">Mi Árbol</a>
+      <a href="#greenmap">GreenMap</a>
+      <a href="#ecoaventuras">EcoAventuras</a>
+      <a href="#ranking">Ranking</a>
+      <a href="#comunidad">Comunidad</a>
+    </div>
+  </div>
+</nav>
+
+<header id="inicio" class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1 class="h-title">GreenAction4Change</h1>
+      <p class="h-slogan">Con cada misión digital gana una semilla por un planeta más verde.</p>
+      <div class="cta-row">
+        <a href="#retos" class="btn primary">Empieza tu misión 🌱</a>
+        <a href="#greenmap" class="btn secondary">Ver impacto en GreenMap 🌍</a>
+      </div>
+    </div>
+    <div class="card-hero" aria-label="Datos curiosos sobre el medio ambiente">
+      <h3>Datos Curiosos</h3>
+      <div class="stat"><i>💧</i> Un grifo goteando puede malgastar más de 15,000 litros de agua al año.</div>
+      <div class="stat"><i>🌬️</i> Un solo árbol adulto puede absorber hasta 22 kg de CO2 al año.</div>
+      <div class="stat"><i>🔋</i> Reciclar una sola lata de aluminio ahorra suficiente energía para ver televisión durante 3 horas.</div>
+    </div>
+  </div>
+</header>
+
+<section id="mision" class="alt">
+  <div class="wrap">
+    <h2 class="section-title">Nuestra Misión</h2>
+    <p class="muted">Buscamos crear una comunidad global comprometida con la acción ambiental, transformando pequeñas acciones cotidianas en un impacto real y cuantificable para nuestro planeta.</p>
+    <a href="equipo.html" class="btn white">Conoce a los Creadores 👩‍💻</a>
+  </div>
+</section>
+
+<section id="retos">
+  <div class="wrap">
+    <h2 class="section-title">Retos</h2>
+    <p class="muted">Misiones diarias y desafíos comunitarios para sumar impacto real.</p>
+    <div class="grid cards">
+      <article class="card">
+        <span class="pill green">Diario</span>
+        <h3>EcoMisiones 24h</h3>
+        <p>Pequeñas acciones con gran efecto: separar, reducir, reusar.</p>
+        <a class="btn link" href="retos.html">Ver más →</a>
+      </article>
+      <article class="card">
+        <span class="pill blue">Comunidad</span>
+        <h3>Reto 500</h3>
+        <p>Si 500 personas completan la misión de hoy, ¡se desbloquea recompensa!</p>
+        <a class="btn link" href="retos.html">Ver más →</a>
+      </article>
+      <article class="card">
+        <span class="pill brown">Temático</span>
+        <h3>Semana Sin Plástico</h3>
+        <p>Logra 7 tareas y gana una insignia exclusiva.</p>
+        <a class="btn link" href="retos.html">Ver más →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="arbol" class="alt">
+  <div class="wrap">
+    <h2 class="section-title">Mi Árbol</h2>
+    <p class="muted">Cada misión suma semillas. Cuando actúas, tu árbol crece.</p>
+    <div class="card">
+      <h3>Progreso de crecimiento</h3>
+      <div class="progress" aria-label="Progreso del árbol"><span style="width:62%"></span></div>
+      <p class="muted small">62% de crecimiento · 12 semillas acumuladas</p>
+      <a class="btn link" href="arbol.html">Ver más →</a>
+    </div>
+  </div>
+</section>
+
+<section id="greenmap">
+  <div class="wrap">
+    <h2 class="section-title">GreenMap</h2>
+    <p class="muted">Visualiza el impacto colectivo: árboles sembrados, reciclaje y ahorro de agua.</p>
+    <div class="map" role="img" aria-label="Mapa ilustrativo del impacto"></div>
+    <div style="margin-top:12px">
+      <a class="btn link" href="greenmap.html">Ver más →</a>
+    </div>
+  </div>
+</section>
+
+<section id="ecoaventuras" class="alt">
+  <div class="wrap">
+    <h2 class="section-title">EcoAventuras</h2>
+    <p class="muted">Cápsulas educativas con mini-videos, trivias y juegos.</p>
+    <div class="grid cards">
+      <div class="card"><h3>Huella de Carbono</h3><p>Aprende a medirla y reducirla con retos simples.</p><a class="btn link" href="ecoaventuras.html">Ver más →</a></div>
+      <div class="card"><h3>Separación de Basura</h3><p>Clasifica como un pro con GreenBot.</p><a class="btn link" href="ecoaventuras.html">Ver más →</a></div>
+      <div class="card"><h3>Océanos Limpios</h3><p>Descubre el impacto del plástico.</p><a class="btn link" href="ecoaventuras.html">Ver más →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="ranking">
+  <div class="wrap">
+    <h2 class="section-title">Ranking</h2>
+    <p class="muted">Tabla de posiciones con medallas: Bronce, Plata, Oro, Diamante.</p>
+    <div class="card" style="padding:0">
+      <table class="table" aria-label="Tabla de posiciones">
+        <thead><tr><th>#</th><th>Usuario</th><th>Puntos</th><th>Insignia</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Paula</td><td>3,240</td><td>🥇 Oro</td></tr>
+          <tr><td>2</td><td>Santiago</td><td>2,980</td><td>🥈 Plata</td></tr>
+          <tr><td>3</td><td>Ana</td><td>2,410</td><td>🥉 Bronce</td></tr>
+        </tbody>
+      </table>
+      <div style="padding:12px"><a class="btn link" href="ranking.html">Ver más →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="comunidad" class="alt">
+  <div class="wrap">
+    <h2 class="section-title">Comunidad</h2>
+    <p class="muted">Comparte tus logros con <strong>#GreenAction</strong> y únete a retos colectivos.</p>
+    <div class="grid cards">
+      <div class="card"><h3>Comparte</h3><p>Publica tu avance y motiva a otros.</p><a class="btn link" href="comunidad.html">Ver más →</a></div>
+      <div class="card"><h3>Alianzas</h3><p>Escuelas, ONGs y empresas por un mismo objetivo.</p><a class="btn link" href="comunidad.html">Ver más →</a></div>
+      <div class="card"><h3>Eventos</h3><p>Limpiezas de playa, siembras y ferias ambientales.</p><a class="btn link" href="comunidad.html">Ver más →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="creadores">
+  <div class="wrap">
+    <h2 class="section-title">Conoce a los Creadores</h2>
+    <p class="muted">Un equipo apasionado por la tecnología y la sostenibilidad, uniendo fuerzas para inspirar el cambio.</p>
+    <div class="grid cards">
+      <div class="card"><h3>María Sánchez</h3><p>Diseñadora UI/UX, enfocada en crear experiencias intuitivas y atractivas.</p></div>
+      <div class="card"><h3>Juan Pérez</h3><p>Desarrollador Full-Stack, construye las bases tecnológicas de la plataforma.</p></div>
+      <div class="card"><h3>Laura Gómez</h3><p>Especialista en impacto ambiental, asegura que cada acción cuente.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <strong>GreenAction4Change</strong>
+    <span>“Cada misión cuenta, cada acción transforma”.</span>
+    <a class="btn white" href="#retos">Empieza ahora</a>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+
+  // resaltar link activo según scroll
+  const sections = ['inicio','mision','retos','arbol','greenmap','ecoaventuras','ranking','comunidad','creadores'].map(id=>document.getElementById(id));
+  const links = [...document.querySelectorAll('.links a')];
+  const byId = id => links.find(a=>a.getAttribute('href') === '#'+id);
+  const onScroll = () => {
+    let current = 'inicio', offset = 110;
+    sections.forEach(sec => { if(sec.getBoundingClientRect().top - offset <= 0) current = sec.id; });
+    links.forEach(a=>a.classList.remove('active'));
+    byId(current)?.classList.add('active');
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+</script>
+</body>
+</html>
