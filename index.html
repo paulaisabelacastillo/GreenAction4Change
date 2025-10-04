@@ -6,6 +6,58 @@
   <title>GreenAction4Change</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Estilos específicos para las secciones dinámicas (Retos y Ranking) */
+    .mission-list {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+    .mission-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: var(--white);
+        border: 1px solid rgba(46,125,50,.15);
+        cursor: pointer;
+    }
+    .mission-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--green-600);
+        cursor: pointer;
+    }
+    .mission-item label {
+        flex-grow: 1;
+        margin: 0;
+        font-weight: 500;
+    }
+    .progress-bar-container {
+        margin: 20px 0;
+    }
+    .progress-bar-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--green-800);
+    }
+    .table td.is-user {
+        background: var(--blue-200); /* Color de resaltado para el usuario */
+        font-weight: 700;
+    }
+    .table td .badge {
+        font-weight: 700;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+    }
+    .table td .badge.gold { background: #FFD700; color: #5a4000; }
+    .table td .badge.silver { background: #C0C0C0; color: #444; }
+    .table td .badge.bronze { background: #CD7F32; color: #fff; }
+    .table td .badge.diamond { background: #00BCD4; color: #fff; }
+  </style>
 </head>
 <body>
 
@@ -18,13 +70,13 @@
 
     <button class="burger" aria-label="Abrir menú" onclick="toggleMenu()">☰</button>
     <div id="navLinks" class="links">
-      <a href="#inicio" class="active">Inicio</a>
-      <a href="#retos">Retos</a>
-      <a href="#arbol">Mi Árbol</a>
-      <a href="#greenmap">GreenMap</a>
-      <a href="#ecoaventuras">EcoAventuras</a>
-      <a href="#ranking">Ranking</a>
-      <a href="#comunidad">Comunidad</a>
+      <a href="index.html">Inicio</a>
+      <a href="retos.html" class="active">Retos</a> 
+      <a href="arbol.html">Mi Árbol</a>
+      <a href="futuro.html">GreenMap</a>
+      <a href="ecoaventuras.html">EcoAventuras</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="futuro.html">Comunidad</a>
     </div>
   </div>
 </nav>
@@ -35,7 +87,7 @@
       <h1 class="h-title">GreenAction4Change</h1>
       <p class="h-slogan">Con cada misión digital gana una semilla por un planeta más verde.</p>
       <div class="cta-row">
-        <a href="#retos" class="btn primary">Empieza tu misión 🌱</a>
+        <a href="retos.html" class="btn primary">Empieza tu misión 🌱</a>
         <a href="#greenmap" class="btn secondary">Ver impacto en GreenMap 🌍</a>
       </div>
     </div>
@@ -58,15 +110,30 @@
 
 <section id="retos">
   <div class="wrap">
-    <h2 class="section-title">Retos</h2>
-    <p class="muted">Misiones diarias y desafíos comunitarios para sumar impacto real.</p>
-    <div class="grid cards">
-      <article class="card">
-        <span class="pill green">Diario</span>
-        <h3>EcoMisiones 24h</h3>
-        <p>Pequeñas acciones con gran efecto: separar, reducir, reusar.</p>
-        <a class="btn link" href="retos.html">Ver más →</a>
-      </article>
+    <h2 class="section-title">✨ Retos Diarios (EcoMisiones 24h)</h2>
+    <p class="muted">Completa las siguientes misiones para ganar puntos y semillas. ¡Cambiamos cada día!</p>
+    
+    <div class="card">
+        <form id="mission-form">
+            <div id="daily-missions" class="mission-list">
+                </div>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar-label">Progreso del Reto: <span id="progress-text">0%</span></div>
+                <div class="progress" aria-label="Progreso de misiones">
+                    <span id="progressBar" style="width:0%"></span>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <button type="submit" class="btn primary" id="submit-mission">Completar Reto y Sumar Puntos 🌱</button>
+            </div>
+        </form>
+        
+        <div id="mission-message" style="display: none; padding:15px; background:var(--green-100); color:var(--green-800); border-radius:var(--radius); margin-top:15px; font-weight:600; text-align:center;"></div>
+    </div>
+    
+    <div class="grid cards" style="margin-top: 30px;">
       <article class="card">
         <span class="pill blue">Comunidad</span>
         <h3>Reto 500</h3>
@@ -89,8 +156,8 @@
     <p class="muted">Cada misión suma semillas. Cuando actúas, tu árbol crece.</p>
     <div class="card">
       <h3>Progreso de crecimiento</h3>
-      <div class="progress" aria-label="Progreso del árbol"><span style="width:62%"></span></div>
-      <p class="muted small">62% de crecimiento · 12 semillas acumuladas</p>
+      <div class="progress" aria-label="Progreso del árbol"><span id="tree-progress" style="width:0%"></span></div>
+      <p class="muted small"><span id="tree-percent">0%</span> de crecimiento · <span id="tree-seeds">0</span> semillas acumuladas</p>
       <a class="btn link" href="arbol.html">Ver más →</a>
     </div>
   </div>
@@ -121,18 +188,23 @@
 
 <section id="ranking">
   <div class="wrap">
-    <h2 class="section-title">Ranking</h2>
-    <p class="muted">Tabla de posiciones con medallas: Bronce, Plata, Oro, Diamante.</p>
+    <h2 class="section-title">🏆 Ranking Global</h2>
+    <p class="muted">Tabla de posiciones basada en puntos de misiones: Bronce, Plata, Oro, Diamante.</p>
+    
+    <div class="card" style="padding:15px; margin-bottom: 20px;">
+        <label for="username" class="muted small" style="display:block; margin-bottom: 8px;">Tu Nombre en el Ranking:</label>
+        <input type="text" style="padding: 8px; border-radius: 8px; border: 1px solid #ccc;" id="username" placeholder="Escribe tu nombre">
+        <button class="btn secondary" onclick="saveName()" style="padding: 8px 12px; margin-left: 10px;">Guardar</button>
+        <p class="muted small" style="margin-top: 8px;">Puntos acumulados: <strong id="user-points">0</strong></p>
+    </div>
+
     <div class="card" style="padding:0">
       <table class="table" aria-label="Tabla de posiciones">
-        <thead><tr><th>#</th><th>Usuario</th><th>Puntos</th><th>Insignia</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Paula</td><td>3,240</td><td>🥇 Oro</td></tr>
-          <tr><td>2</td><td>Santiago</td><td>2,980</td><td>🥈 Plata</td></tr>
-          <tr><td>3</td><td>Ana</td><td>2,410</td><td>🥉 Bronce</td></tr>
-        </tbody>
+        <thead><tr><th>#</th><th>Usuario</th><th>Puntos</th><th>Rango</th></tr></thead>
+        <tbody id="leaderboardBody">
+          </tbody>
       </table>
-      <div style="padding:12px"><a class="btn link" href="ranking.html">Ver más →</a></div>
+      <div style="padding:12px"><a class="btn link" href="ranking.html">Ver Ranking Completo →</a></div>
     </div>
   </div>
 </section>
@@ -149,17 +221,7 @@
   </div>
 </section>
 
-<section id="creadores">
-  <div class="wrap">
-    <h2 class="section-title">Conoce a los Creadores</h2>
-    <p class="muted">Un equipo apasionado por la tecnología y la sostenibilidad, uniendo fuerzas para inspirar el cambio.</p>
-    <div class="grid cards">
-      <div class="card"><h3>María Sánchez</h3><p>Diseñadora UI/UX, enfocada en crear experiencias intuitivas y atractivas.</p></div>
-      <div class="card"><h3>Juan Pérez</h3><p>Desarrollador Full-Stack, construye las bases tecnológicas de la plataforma.</p></div>
-      <div class="card"><h3>Laura Gómez</h3><p>Especialista en impacto ambiental, asegura que cada acción cuente.</p></div>
-    </div>
-  </div>
-</section>
+
 
 <footer>
   <div class="wrap footer-inner">
@@ -172,18 +234,233 @@
 <script>
   function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
 
-  // resaltar link activo según scroll
+  // Variables y Lógica Central
+  const missionSets = [
+    ["Recolecta al menos 5 botellas plásticas y recíclalas.", "Apaga luces que no uses durante el día.", "Publica una historia ecológica usando el hashtag #EcoMisión"],
+    ["Camina o usa bicicleta en vez de carro hoy.", "Reusa una bolsa de tela para tus compras.", "Cuéntale a alguien sobre los efectos del plástico."],
+    ["Planta una semilla o cuida una planta en casa.", "Evita usar agua en exceso al lavar platos.", "Desconecta cargadores que no estés usando."]
+  ];
+
+  function getRank(points) {
+      if (points >= 3000) return { name: "Diamante", badge: "💎 Diamante", class: "diamond" };
+      if (points >= 2000) return { name: "Oro", badge: "🥇 Oro", class: "gold" };
+      if (points >= 1000) return { name: "Plata", badge: "🥈 Plata", class: "silver" };
+      if (points >= 500) return { name: "Bronce", badge: "🥉 Bronce", class: "bronze" };
+      return { name: "Principiante", badge: "🌱 Principiante", class: "" };
+  }
+  
+  // --- LÓGICA DE RETOS (MISIONES) ---
+
+  function getMissionSet() {
+    const now = new Date();
+    // Rotación diaria basada en el día UTC
+    const dayIndex = Math.floor(now.getTime() / (1000 * 60 * 60 * 24)) % missionSets.length;
+    return missionSets[dayIndex];
+  }
+
+  function updateProgress() {
+    const checks = document.querySelectorAll('#daily-missions input[type="checkbox"]');
+    const total = checks.length;
+    let completed = 0;
+    checks.forEach(ch => { if (ch.checked) completed++; });
+    
+    const percent = Math.round((completed / total) * 100);
+    const bar = document.getElementById("progressBar");
+    const text = document.getElementById("progress-text");
+    
+    if (bar) bar.style.width = percent + "%";
+    if (text) text.innerText = percent + "%";
+  }
+
+  function displayMissions() {
+    const container = document.getElementById("daily-missions");
+    if (container) {
+        const missions = getMissionSet();
+        container.innerHTML = missions.map((m, i) => `
+          <label class="mission-item">
+            <input type="checkbox" value="" id="check${i}" onchange="updateProgress()">
+            ${m}
+          </label>`).join("");
+    }
+    updateProgress();
+  }
+  
+  function checkMissionStatus() {
+      const today = new Date().toDateString();
+      const completedDate = localStorage.getItem("missionsCompletedDate");
+      const form = document.getElementById("mission-form");
+      const message = document.getElementById("mission-message");
+
+      if (completedDate === today) {
+          if (form) form.style.display = "none";
+          if (message) {
+              message.innerText = "✅ ¡Ya completaste las misiones de hoy! Vuelve mañana por nuevos retos.";
+              message.style.display = "block";
+          }
+      } else {
+          displayMissions();
+      }
+  }
+
+  document.getElementById("mission-form")?.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const checks = document.querySelectorAll('#daily-missions input[type="checkbox"]');
+    let completed = 0;
+    checks.forEach(ch => { if (ch.checked) completed++; });
+    
+    // Suma los puntos (100 puntos y 1 semilla por misión completada)
+    const pointsGained = completed * 100; 
+    const seedsGained = completed;
+
+    const currentPoints = parseInt(localStorage.getItem("ecoPoints")) || 0;
+    const currentSeeds = parseInt(localStorage.getItem("ecoSeeds")) || 0;
+
+    localStorage.setItem("ecoPoints", currentPoints + pointsGained);
+    localStorage.setItem("ecoSeeds", currentSeeds + seedsGained);
+
+    document.getElementById("mission-form").style.display = "none";
+    document.getElementById("mission-message").innerText = `🎉 ¡Reto completado! Ganaste ${pointsGained} puntos y ${seedsGained} semillas.`;
+    document.getElementById("mission-message").style.display = "block";
+    
+    localStorage.setItem("missionsCompletedDate", new Date().toDateString());
+    
+    // Actualizar todas las secciones después de ganar puntos
+    initializeAllData();
+    renderLeaderboard();
+  });
+
+
+  // --- LÓGICA DE RANKING ---
+
+  function saveName() {
+    const usernameInput = document.getElementById("username");
+    if (usernameInput) {
+      const username = usernameInput.value.trim();
+      if (username.length > 0) {
+        localStorage.setItem("ecoUsername", username);
+        renderLeaderboard();
+      } else {
+        alert("Escribe un nombre válido");
+      }
+    }
+  }
+
+  function renderLeaderboard() {
+    const points = parseInt(localStorage.getItem("ecoPoints")) || 0;
+    const name = localStorage.getItem("ecoUsername") || "Tú 💚";
+    
+    const fakeLeaders = [
+      { name: "EcoWarrior87", pts: 3240, isUser: false },
+      { name: "PlanetaVerde", pts: 2980, isUser: false },
+      { name: "SantiEco", pts: 2410, isUser: false },
+      { name: "GreenGamer", pts: 1550, isUser: false },
+      { name: "LeoCoder", pts: 900, isUser: false },
+      { name: name, pts: points, isUser: true } 
+    ];
+
+    // Combinar el usuario con los líderes y ordenar
+    const finalLeaders = [];
+    let isUserInFake = false;
+    
+    fakeLeaders.forEach(leader => {
+        if(leader.name === name && leader.isUser) {
+            if(!isUserInFake) finalLeaders.push(leader); // Solo una instancia del usuario
+            isUserInFake = true;
+        } else if (leader.name !== name) {
+            finalLeaders.push(leader);
+        }
+    });
+
+    if (!isUserInFake) finalLeaders.push({ name: name, pts: points, isUser: true });
+    
+    finalLeaders.sort((a, b) => b.pts - a.pts); 
+    
+    const tbody = document.getElementById("leaderboardBody");
+    if (!tbody) return; 
+    tbody.innerHTML = "";
+    
+    // Mostrar solo los top 5 + el usuario (si no está en el top 5)
+    let leadersToShow = finalLeaders.slice(0, 5);
+    const userIndex = finalLeaders.findIndex(u => u.isUser);
+
+    if (userIndex >= 5 && userIndex !== -1) {
+        // Si el usuario no está en el top 5, agregamos un separador y al usuario
+        leadersToShow.push({ name: "...", pts: "", isSeparator: true });
+        leadersToShow.push(finalLeaders[userIndex]);
+    }
+
+    leadersToShow.forEach((user, i) => {
+        if(user.isSeparator) {
+            tbody.innerHTML += `<tr><td colspan="4" style="text-align:center; font-style:italic;">...</td></tr>`;
+            return;
+        }
+
+        const rankData = getRank(user.pts);
+        const rowClass = user.isUser ? 'is-user' : ''; 
+        const row = `<tr class="${rowClass}">
+          <td>${i + 1}</td>
+          <td class="${rowClass}">${user.name}</td>
+          <td class="${rowClass}">${user.pts}</td>
+          <td class="${rowClass}"><span class="badge ${rankData.class}">${rankData.badge}</span></td>
+        </tr>`;
+        tbody.innerHTML += row;
+    });
+  }
+  
+  // --- LÓGICA DE ÁRBOL Y DATOS DE USUARIO ---
+
+  function initializeAllData() {
+      const points = parseInt(localStorage.getItem("ecoPoints")) || 0;
+      const seeds = parseInt(localStorage.getItem("ecoSeeds")) || 0;
+      const name = localStorage.getItem("ecoUsername") || "";
+
+      // 1. RANKING (Input y Puntos del Usuario)
+      if (document.getElementById("username")) {
+          document.getElementById("username").value = name;
+      }
+      if (document.getElementById("user-points")) {
+          document.getElementById("user-points").innerText = points;
+      }
+      
+      // 2. ÁRBOL (Progreso)
+      const maxGrowthPoints = 5000; // Define el total de puntos para crecimiento completo
+      const growthPercent = Math.min(100, Math.round((points / maxGrowthPoints) * 100));
+
+      if (document.getElementById("tree-progress")) {
+          document.getElementById("tree-progress").style.width = growthPercent + "%";
+      }
+      if (document.getElementById("tree-percent")) {
+          document.getElementById("tree-percent").innerText = growthPercent + "%";
+      }
+      if (document.getElementById("tree-seeds")) {
+          document.getElementById("tree-seeds").innerText = seeds;
+      }
+  }
+
+  // --- INICIALIZACIÓN ---
+
+  // resaltar link activo según scroll (manteniendo tu lógica)
   const sections = ['inicio','mision','retos','arbol','greenmap','ecoaventuras','ranking','comunidad','creadores'].map(id=>document.getElementById(id));
   const links = [...document.querySelectorAll('.links a')];
   const byId = id => links.find(a=>a.getAttribute('href') === '#'+id);
   const onScroll = () => {
     let current = 'inicio', offset = 110;
-    sections.forEach(sec => { if(sec.getBoundingClientRect().top - offset <= 0) current = sec.id; });
+    sections.forEach(sec => { if(sec && sec.getBoundingClientRect().top - offset <= 0) current = sec.id; });
     links.forEach(a=>a.classList.remove('active'));
     byId(current)?.classList.add('active');
   };
   document.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    // Inicializar Local Storage si es la primera vez
+    if (localStorage.getItem("ecoPoints") === null) localStorage.setItem("ecoPoints", "0");
+    if (localStorage.getItem("ecoSeeds") === null) localStorage.setItem("ecoSeeds", "0");
+
+    checkMissionStatus();
+    initializeAllData();
+    renderLeaderboard();
+  });
 </script>
 </body>
 </html>

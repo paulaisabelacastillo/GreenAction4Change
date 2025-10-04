@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Retos Diarios - GreenAction4Change</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> 
+  
+  <style>
+    :root{
+      /* Paleta */
+      --green-100:#81C784;
+      --green-600:#2E7D32;
+      --green-800:#1B5E20;
+      --blue-400:#0288D1;
+      --blue-700:#1565C0;
+      --blue-200:#81D4FA;
+      --brown-400:#8D6E63;
+      --sand-200:#D7CCC8;
+      --white:#FFFFFF;
+      --ink:#0E1B1B;
+
+      --ring: 0 0 0 3px rgba(2,136,209,.18);
+      --shadow: 0 10px 30px rgba(0,0,0,.12);
+      --radius: 18px;
+      --maxw: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink); background:linear-gradient(180deg, #f8fbfa 0%, #f3f9f7 100%);
+    }
+
+    /* NAVBAR (único, pegado arriba) */
+    .nav{
+      position: sticky; top: 0; z-index: 1000;
+      backdrop-filter:saturate(180%) blur(8px);
+      background:linear-gradient(90deg, var(--blue-700), var(--blue-400));
+      color:#fff; box-shadow:var(--shadow);
+    }
+    .nav-inner{max-width:var(--maxw); margin:auto; display:flex; align-items:center; gap:16px; padding:12px 18px;}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; color:#fff; text-decoration:none}
+    .logo{width:34px; height:34px; border-radius:50%; object-fit:cover; display:block}
+    .brand-name{white-space:nowrap}
+    .links{margin-left:auto; display:flex; gap:10px; flex-wrap:wrap;}
+    .links a{
+      color:#fff; text-decoration:none; font-weight:600; padding:10px 12px; border-radius:12px; opacity:.95;
+    }
+    .links a:hover{background:rgba(255,255,255,.12)}
+    .links a.active{background:rgba(255,255,255,.22); box-shadow:var(--ring)}
+    .burger{display:none; margin-left:auto; width:40px; height:40px; border-radius:10px; border:1px solid rgba(255,255,255,.25); background:transparent; color:#fff}
+
+    /* Menú móvil */
+    @media (max-width:880px){
+      .links{display:none; position:absolute; left:0; right:0; top:60px; padding:12px; background:linear-gradient(180deg, var(--blue-700), var(--blue-400));}
+      .links.open{display:grid; grid-template-columns:1fr; gap:6px}
+      .burger{display:block}
+    }
+
+    /* HERO (decorativo opcional) */
+    .hero{
+      background:
+        radial-gradient(1200px 400px at 70% -20%, rgba(2,136,209,.14), transparent 70%),
+        radial-gradient(800px 300px at 20% -10%, rgba(46,125,50,.15), transparent 60%);
+      padding: 40px 18px 10px;
+    }
+
+    /* Tarjetas/Retos */
+    .mission-form .card {
+      padding: 30px;
+      background: var(--white);
+      border: 1px solid rgba(46,125,50,.15);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .mission-list { display: grid; gap: 12px; margin-bottom: 24px; }
+    .mission-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; border-radius: 12px;
+      background: linear-gradient(180deg,#f8fffb,#eef8f2);
+      border: 1px solid rgba(46,125,50,.15); cursor: pointer; transition: background-color 0.2s;
+    }
+    .mission-item:hover { background: var(--sand-200); }
+    .mission-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green-600); cursor: pointer; }
+    .mission-item label { flex-grow: 1; margin: 0; font-weight: 600; color: var(--ink); }
+    .progress-bar-container { margin-top: 24px; }
+    .progress-bar-label { font-weight: 600; margin-bottom: 8px; color: var(--blue-700); }
+    .submit-message {
+      padding: 18px; background: var(--green-100); color: var(--green-800);
+      border-radius: var(--radius); font-size: 1.1rem; font-weight: 700; text-align: center; margin-top: 20px;
+    }
+
+    .wrap { max-width: var(--maxw); margin: auto; padding: 0 18px; }
+    .section-title { font-size: clamp(22px, 4vw, 32px); margin: 18px 0; color: var(--blue-700); }
+
+    /* Footer */
+    footer{
+      background:linear-gradient(180deg, var(--green-600), var(--green-800));
+      color:#eafff0; padding:28px 18px; margin-top:34px
+    }
+    .footer-inner{display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+
+    /* Botones base */
+    .btn{
+      display:inline-flex; align-items:center; gap:8px; padding:12px 16px; border-radius:14px;
+      font-weight:700; text-decoration:none; border:0; cursor:pointer;
+      transition:transform .06s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    .btn.primary{background:linear-gradient(180deg, var(--green-100), var(--green-600)); color:#fff; box-shadow:var(--shadow)}
+    .btn.white{background:#fff; color:var(--green-800); font-weight:700; border:1px solid rgba(0,0,0,.06)}
+    .btn:hover{transform:translateY(-1px)}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR ÚNICO -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="Ir al inicio">
+      <img src="img/logo.png" alt="Logo GreenAction4Change" class="logo">
+      <span class="brand-name">GreenAction4Change</span>
+    </a>
+    <button class="burger" aria-label="Abrir menú" onclick="toggleMenu()">☰</button>
+    <div id="navLinks" class="links">
+      <a href="index.html">Inicio</a>
+      <a href="retos.html" class="active">Retos</a> 
+      <a href="arbol.html">Mi Árbol</a>
+      <a href="futuro.html">GreenMap</a>
+      <a href="ecoaventuras.html">EcoAventuras</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="futuro.html">Comunidad</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h2 class="section-title" style="margin-top:10px;">Reto del día</h2>
+  </div>
+</header>
+
+<section id="retos-diarios">
+  <div class="wrap mission-form">
+
+    <div class="card">
+      <form id="mission-form">
+        <div id="daily-missions" class="mission-list">
+          <p class="muted">Cargando misiones...</p>
+        </div>
+        
+        <div class="progress-bar-container">
+          <div class="progress-bar-label">Progreso del Reto: <span id="progress-text">0%</span></div>
+          <div class="progress" aria-label="Progreso de misiones">
+            <span id="progressBar" style="width:0%"></span>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px; text-align: center;">
+          <button type="submit" class="btn primary">Completar Reto y Sumar Puntos ✨</button>
+        </div>
+      </form>
+      
+      <div id="mission-message" class="submit-message" style="display: none;"></div>
+    </div>
+    
+    <div style="margin-top: 40px;">
+      <h3 style="color:var(--green-800); margin: 0 0 6px;">Retos Comunitarios</h3>
+      <p class="muted" style="margin-top:0;">¡No te pierdas los desafíos colectivos!</p>
+      <div class="grid cards" style="margin-top: 18px;">
+        <article class="card">
+          <span class="pill blue">Comunidad</span>
+          <h3>Reto 500 Semillas</h3>
+          <p>Si 500 personas completan la misión de hoy, ¡todos ganan una semilla extra!</p>
+          <a class="btn link" href="#">Ver progreso →</a>
+        </article>
+        <article class="card">
+          <span class="pill brown">Temático</span>
+          <h3>Semana Sin Plástico</h3>
+          <p>Logra 7 tareas de esta semana y gana una insignia exclusiva. ¡Quedan 3 días!</p>
+          <a class="btn link" href="#">Ver detalles →</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <strong>GreenAction4Change</strong>
+    <span>“Cada misión cuenta, cada acción transforma”.</span>
+    <a class="btn white" href="retos.html">Empieza ahora</a>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu(){ document.getElementById('navLinks')?.classList.toggle('open'); }
+
+  // Función central para obtener un valor numérico seguro
+  function getNumericValue(key) {
+    const value = localStorage.getItem(key);
+    return parseInt(value) || 0; 
+  }
+
+  // --- LÓGICA DE MISIONES ---
+  const missionSets = [
+    ["Recolecta al menos 5 botellas plásticas y recíclalas.", "Apaga luces que no uses durante el día.", "Publica una historia ecológica usando el hashtag #EcoMisión"],
+    ["Camina o usa bicicleta en vez de carro hoy.", "Reusa una bolsa de tela para tus compras.", "Cuéntale a alguien sobre los efectos del plástico."],
+    ["Planta una semilla o cuida una planta en casa.", "Evita usar agua en exceso al lavar platos.", "Desconecta cargadores que no estés usando."]
+  ];
+
+  function getMissionSet() {
+    const now = new Date();
+    const dayIndex = Math.floor(now.getTime() / (1000 * 60 * 60 * 24)) % missionSets.length;
+    return missionSets[dayIndex];
+  }
+
+  function updateProgress() {
+    const checks = document.querySelectorAll('#daily-missions input[type="checkbox"]');
+    const total = checks.length;
+    let completed = 0;
+    checks.forEach(ch => { if (ch.checked) completed++; });
+    const percent = Math.round((completed / total) * 100);
+    const bar = document.getElementById("progressBar");
+    const text = document.getElementById("progress-text");
+    if (bar) bar.style.width = percent + "%";
+    if (text) text.innerText = percent + "%";
+  }
+
+  function displayMissions() {
+    const container = document.getElementById("daily-missions");
+    if (container) {
+      const missions = getMissionSet();
+      container.innerHTML = missions.map((m, i) => `
+        <label class="mission-item">
+          <input type="checkbox" value="" id="check${i}" onchange="updateProgress()">
+          ${m}
+        </label>`).join("");
+    }
+    updateProgress();
+  }
+
+  document.getElementById("mission-form")?.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const checks = document.querySelectorAll('#daily-missions input[type="checkbox"]');
+    let completed = 0;
+    checks.forEach(ch => { if (ch.checked) completed++; });
+    
+    const pointsGained = completed * 100; 
+    const seedsGained = completed;
+
+    const currentPoints = getNumericValue("ecoPoints");
+    const currentSeeds = getNumericValue("ecoSeeds");
+
+    const newPoints = currentPoints + pointsGained;
+    const newSeeds = currentSeeds + seedsGained;
+
+    localStorage.setItem("ecoPoints", newPoints.toString()); 
+    localStorage.setItem("ecoSeeds", newSeeds.toString());
+
+    document.getElementById("mission-form").style.display = "none";
+    document.getElementById("mission-message").innerText = `🎉 ¡Reto completado! Ganaste ${pointsGained} puntos y ${seedsGained} semillas. Total: ${newPoints} puntos.`;
+    document.getElementById("mission-message").style.display = "block";
+    
+    localStorage.setItem("missionsCompletedDate", new Date().toDateString());
+  });
+
+  function checkLocalStorageInitialization() {
+    if (localStorage.getItem("ecoPoints") === null)  localStorage.setItem("ecoPoints", "0");
+    if (localStorage.getItem("greenPoints") === null) localStorage.setItem("greenPoints", "0");
+    if (localStorage.getItem("ecoSeeds") === null)   localStorage.setItem("ecoSeeds", "0");
+  }
+
+  function checkMissionStatus() {
+    const today = new Date().toDateString();
+    const completedDate = localStorage.getItem("missionsCompletedDate");
+    const form = document.getElementById("mission-form");
+    const message = document.getElementById("mission-message");
+
+    if (completedDate === today) {
+      if (form) form.style.display = "none";
+      if (message) {
+        message.innerText = "✅ ¡Ya completaste las misiones de hoy! Vuelve mañana por nuevos retos.";
+        message.style.display = "block";
+      }
+    } else {
+      displayMissions();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    checkLocalStorageInitialization();
+    checkMissionStatus();
+  });
+</script>
+</body>
+</html>

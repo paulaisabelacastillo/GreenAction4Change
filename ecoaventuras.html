@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EcoAventura: Clasifica y Gana - GreenAction4Change</title>
+  <link rel="stylesheet" href="ecoaventuras.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green-100:#81C784; 
+      --green-600:#2E7D32;  
+      --green-800:#1B5E20;  
+      --blue-700:#1565C0;   
+      --sand-200:#D7CCC8;   
+      --brown-400:#8D6E63;
+      --white:#FFFFFF;
+      --shadow: 0 10px 30px rgba(0,0,0,.12);
+      --radius: 18px;
+      --maxw: 1100px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; gap:8px; padding:12px 16px; border-radius:14px;
+      font-weight:700; text-decoration:none; border:0; cursor:pointer; transition:transform .06s ease;
+    }
+    .btn.primary{ background:linear-gradient(180deg, var(--green-100), var(--green-600)); color:#fff; box-shadow:var(--shadow); }
+    .btn.primary:hover{transform:translateY(-1px)}
+    footer{ background:linear-gradient(180deg, var(--green-600), var(--green-800)); color:#eafff0; padding:28px 18px; margin-top:34px; }
+    .footer-inner{ max-width:var(--maxw); margin:auto; display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+
+    .bins-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 25px; }
+    .bin-button { padding: 10px 8px; border-radius: 8px; font-weight: 700; border: 2px solid transparent; cursor: pointer; transition: all 0.2s;
+      word-break: break-word; white-space: normal; line-height: 1.2; min-height: 50px; }
+
+    .game-container { max-width: 800px; margin: 40px auto; padding: 0 18px; }
+    .card { background: var(--white); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,.06); text-align: center; }
+    #feedback.correct { color: var(--green-600); font-weight: 700; margin-top: 15px; }
+    #feedback.wrong { color: #d32f2f; font-weight: 700; margin-top: 15px; }
+    .score-info { margin-bottom: 20px; font-size: 1.1em; color: var(--blue-700); }
+
+    /* === Ajuste del chip del artículo: elimina el espacio inferior === */
+    #item-to-classify{
+      display:inline-flex;               /* evita el hueco por baseline */
+      align-items:center;
+      justify-content:center;
+      margin: 12px auto 14px;
+      padding: 8px 14px;                /* más compacto */
+      font-weight: 700;
+      font-size: clamp(16px, 3vw, 20px);
+      line-height: 1;                   /* <- quita el “espacio feo” debajo del texto */
+      background: #fff7ee;
+      color: #d66a00;
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      max-width: 520px;
+      width: fit-content;
+      word-break: break-word;
+      white-space: normal;
+      vertical-align: middle;           /* asegura alineación limpia */
+    }
+
+    @media (max-width: 480px){
+      #item-to-classify{ font-size: 16px; padding: 7px 12px; max-width: 90%; }
+      .bin-button{ min-height:44px; font-size: .95rem; }
+    }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand" aria-label="Ir al inicio">
+      <img src="img/logo.png" alt="Logo GreenAction4Change" class="logo">
+      <span class="brand-name">GreenAction4Change</span>
+    </a>
+    <button class="burger" aria-label="Abrir menú" onclick="toggleMenu()">☰</button>
+    <div id="navLinks" class="links">
+      <a href="index.html">Inicio</a>
+      <a href="retos.html" class="active">Retos</a> 
+      <a href="arbol.html">Mi Árbol</a>
+      <a href="futuro.html">GreenMap</a>
+      <a href="ecoaventuras.html">EcoAventuras</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="futuro.html">Comunidad</a>
+    </div>
+  </div>
+</nav>
+
+<div class="game-container">
+  <div class="card">
+    <h2>🗑️ Clasifica y Gana ♻️</h2>
+    <p>Selecciona la <strong>categoría de reciclaje</strong> correcta para el objeto que aparece. ¡Tienes 10 objetos para clasificar!</p>
+
+    <div class="score-info">
+      <span>Objeto: <strong id="current-item-index">1</strong> de 10</span>
+      <span>GreenPoints hoy: <strong id="score">0</strong></span> 
+    </div>
+    
+    <div id="item-to-classify">Cargando objeto...</div>
+    <div id="bins-container" class="bins-grid"></div>
+    <div id="feedback"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <strong>GreenAction4Change</strong>
+    <span>“Cada misión cuenta, cada acción transforma”.</span>
+    <a class="btn primary" href="retos.html">Empieza ahora</a>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu(){ document.getElementById('navLinks')?.classList.toggle('open'); }
+
+  // --- CONFIG ---
+  const CATEGORIES = ["coprocesables","electrónicos","latas","plástico","vidrio","tetra pak","cartón y papel"];
+  const ITEMS_TO_CLASSIFY = [
+    { item: "Botella de PET (refresco)", category: "plástico" },
+    { item: "Envase de leche (cartón laminado)", category: "tetra pak" },
+    { item: "Lata de atún", category: "latas" },
+    { item: "Pila alcalina usada", category: "electrónicos" },
+    { item: "Revista vieja", category: "cartón y papel" },
+    { item: "Vaso roto", category: "vidrio" },
+    { item: "Ceniza y polvo (residuos no reciclables)", category: "coprocesables" },
+    { item: "Tubo de pasta dental", category: "plástico" },
+    { item: "Caja de pizza (manchada de grasa)", category: "coprocesables" }, 
+    { item: "Computadora vieja o teclado dañado", category: "electrónicos" },
+    { item: "Frasco de perfume", category: "vidrio" },
+    { item: "Periódico", category: "cartón y papel" },
+    { item: "Recortes de aluminio", category: "latas" }
+  ];
+  const TOTAL_ITEMS = 10;
+  const POINTS_PER_CORRECT = 50;
+  const DAILY_MAX = TOTAL_ITEMS * POINTS_PER_CORRECT; // 500
+  const GAME_SOURCE = 'ClasificaYGana';
+
+  // --- STATE ---
+  let gameItems = [];
+  let currentItemIndex = 0;
+  let sessionScore = 0; // puntos ganados HOY en esta sesión
+  const itemDisplay = document.getElementById('item-to-classify');
+  const feedbackEl = document.getElementById('feedback');
+  const scoreEl = document.getElementById('score');
+  const indexEl = document.getElementById('current-item-index');
+  const binsContainer = document.getElementById('bins-container');
+
+  // --- UTILS LOCALSTORAGE ---
+  const todayKey = () => new Date().toDateString();
+  const earnedKey = () => `gpEarned_${GAME_SOURCE}_${todayKey()}`;
+  const seedsKey  = () => `seedsEarned_${GAME_SOURCE}_${todayKey()}`;
+
+  function ensureKeys() {
+    if (localStorage.getItem("ecoPoints") === null)   localStorage.setItem("ecoPoints","0");
+    if (localStorage.getItem("greenPoints") === null) localStorage.setItem("greenPoints","0");
+    if (localStorage.getItem("ecoSeeds") === null)    localStorage.setItem("ecoSeeds","0");
+    if (localStorage.getItem(earnedKey()) === null)   localStorage.setItem(earnedKey(),"0");
+    if (localStorage.getItem(seedsKey()) === null)    localStorage.setItem(seedsKey(),"0");
+  }
+  function getNum(key){ const v = parseInt(localStorage.getItem(key)||"0",10); return Number.isNaN(v)?0:v; }
+  function setNum(key,val){ localStorage.setItem(key, String(val)); }
+  function canStillEarnToday(){ return getNum(earnedKey()) < DAILY_MAX; }
+
+  // --- GAME FLOW ---
+  function generateBins() {
+    binsContainer.innerHTML = CATEGORIES.map(category => `
+      <button class="bin-button" data-category="${category}" onclick="checkClassification('${category}')">
+        ${category.toUpperCase()}
+      </button>
+    `).join('');
+  }
+
+  function startGame() {
+    ensureKeys();
+    if (!canStillEarnToday()) { endGame(true); return; }
+    gameItems = ITEMS_TO_CLASSIFY.sort(() => 0.5 - Math.random()).slice(0, TOTAL_ITEMS);
+    currentItemIndex = 0;
+    sessionScore = 0;
+    scoreEl.textContent = sessionScore; 
+    indexEl.textContent = 1;
+    feedbackEl.textContent = "¡Comencemos a clasificar!";
+    feedbackEl.className = '';
+    binsContainer.style.display = 'grid';
+    generateBins();
+    loadNextItem();
+  }
+
+  function loadNextItem() {
+    if (currentItemIndex >= TOTAL_ITEMS) { endGame(false); return; }
+    const itemData = gameItems[currentItemIndex];
+    itemDisplay.textContent = itemData.item;
+    indexEl.textContent = currentItemIndex + 1;
+  }
+
+  // guarda puntos y semillas por acierto (incremental, con tope diario)
+  function awardOnCorrect() {
+    const earnedSoFar = getNum(earnedKey());
+    const remaining = Math.max(0, DAILY_MAX - earnedSoFar);
+    if (remaining <= 0) return 0;
+
+    const addPts = Math.min(POINTS_PER_CORRECT, remaining);
+    setNum("greenPoints", getNum("greenPoints") + addPts);
+
+    const newEarned = earnedSoFar + addPts;
+    setNum(earnedKey(), newEarned);
+
+    const seedsSoFar  = getNum(seedsKey());
+    const seedsShould = Math.floor(newEarned / 100);
+    const addSeeds    = Math.max(0, seedsShould - seedsSoFar);
+    if (addSeeds > 0) {
+      setNum(seedsKey(), seedsShould);
+      setNum("ecoSeeds", getNum("ecoSeeds") + addSeeds);
+    }
+    return addPts;
+  }
+
+  function checkClassification(selectedCategory) {
+    if (currentItemIndex >= TOTAL_ITEMS) return;
+
+    const itemData = gameItems[currentItemIndex];
+    const correctCategory = itemData.category;
+
+    if (!canStillEarnToday()) {
+      feedbackEl.textContent = "✅ ¡Tope diario alcanzado! Vuelve mañana para ganar más puntos.";
+      feedbackEl.className = 'correct';
+      endGame(true);
+      return;
+    }
+
+    if (selectedCategory === correctCategory) {
+      const added = awardOnCorrect();
+      sessionScore += added;
+      scoreEl.textContent = sessionScore;
+      feedbackEl.textContent = `✅ ¡Correcto! (+${added} pts).`;
+      feedbackEl.className = 'correct';
+    } else {
+      feedbackEl.textContent = `❌ Incorrecto. Era ${correctCategory.toUpperCase()}.`;
+      feedbackEl.className = 'wrong';
+    }
+
+    document.querySelectorAll('.bin-button').forEach(btn => btn.disabled = true);
+    setTimeout(() => {
+      currentItemIndex++;
+      document.querySelectorAll('.bin-button').forEach(btn => btn.disabled = false);
+      loadNextItem();
+    }, 900);
+  }
+
+  function endGame(alreadyMaxed) {
+    binsContainer.style.display = 'none';
+    itemDisplay.innerHTML = "¡Juego Terminado!";
+
+    const earnedToday = getNum(earnedKey());
+    const totalGreen  = getNum("greenPoints");
+    const totalGlobal = getNum("ecoPoints") + totalGreen;
+
+    if (alreadyMaxed) {
+      feedbackEl.innerHTML = `✅ Tope diario alcanzado para EcoAventuras.<br>
+        GreenPoints acumulados hoy: <strong>${earnedToday}</strong> / ${DAILY_MAX}.<br>
+        Total GreenPoints: <strong>${totalGreen}</strong><br>
+        🔢 Total Global (EcoPoints + GreenPoints): <strong>${totalGlobal}</strong>`;
+    } else {
+      feedbackEl.innerHTML = `🎉 <strong>Puntuación ganada en esta sesión: ${sessionScore}</strong><br>
+        Progreso de hoy: <strong>${earnedToday}</strong> / ${DAILY_MAX} GreenPoints<br>
+        Total GreenPoints: <strong>${totalGreen}</strong><br>
+        🔢 Total Global (EcoPoints + GreenPoints): <strong>${totalGlobal}</strong>`;
+    }
+    feedbackEl.className = 'correct';
+
+    binsContainer.innerHTML = `
+      <button class="btn primary" style="display:block; margin: 20px auto 10px;" onclick="startGame()">JUGAR DE NUEVO</button>
+      <a class="btn primary" style="display:inline-flex; margin: 0 auto;" href="ranking.html">Ver mi Ranking</a>
+    `;
+    binsContainer.style.display = 'block';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    ensureKeys();
+    startGame();
+  });
+</script>
+</body>
+</html>

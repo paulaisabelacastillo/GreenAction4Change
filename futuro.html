@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¡Próximamente! - GreenAction4Change</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    /* ===================================================
+    ESTILOS CSS BASE (TUS ESTILOS COMBINADOS)
+    ===================================================
+    */
+    :root{
+      /* Paleta */
+      --green-100:#81C784;  /* verde claro */
+      --green-600:#2E7D32;  /* verde intenso */
+      --green-800:#1B5E20;  /* verde bosque */
+      --blue-400:#0288D1;   /* azul brillante */
+      --blue-700:#1565C0;   /* azul profundo */
+      --blue-200:#81D4FA;   /* azul cielo */
+      --brown-400:#8D6E63;  /* marrón tierra */
+      --sand-200:#D7CCC8;   /* arena suave */
+      --white:#FFFFFF;
+      --ink:#0E1B1B;
+
+      --ring: 0 0 0 3px rgba(2,136,209,.18);
+      --shadow: 0 10px 30px rgba(0,0,0,.12);
+      --radius: 18px;
+      --maxw: 1100px;
+    }
+
+    /* Reset y Base */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; 
+      font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink); 
+      background:linear-gradient(180deg, #f8fbfa 0%, #f3f9f7 100%);
+      overflow-x: hidden;
+    }
+    
+    /* Layout Común */
+    .wrap { max-width: var(--maxw); margin: auto; padding: 0 18px; }
+
+
+    /* NAVBAR */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(180%) blur(8px);
+      background:linear-gradient(90deg, var(--blue-700), var(--blue-400));
+      color:#fff; box-shadow:var(--shadow);
+    }
+    .nav-inner{max-width:var(--maxw); margin:auto; display:flex; align-items:center; gap:16px; padding:12px 18px;}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; color:#fff; text-decoration:none}
+    .logo{width:34px; height:34px; border-radius:50%; object-fit:cover; display:block}
+    .brand-name{white-space:nowrap}
+    .links{margin-left:auto; display:flex; gap:10px; flex-wrap:wrap;}
+    .links a{
+      color:#fff; text-decoration:none; font-weight:600; padding:10px 12px; border-radius:12px; opacity:.95;
+    }
+    .links a:hover{background:rgba(255,255,255,.12)}
+    .links a.active{background:rgba(255,255,255,.22); box-shadow:var(--ring)}
+
+    /* mobile */
+    .burger{display:none; margin-left:auto; width:40px; height:40px; border-radius:10px; border:1px solid rgba(255,255,255,.25); background:transparent; color:#fff}
+    @media (max-width:880px){
+      .links{display:none; position:absolute; left:0; right:0; top:60px; padding:12px; background:linear-gradient(180deg, var(--blue-700), var(--blue-400));}
+      .links.open{display:grid; grid-template-columns:1fr; gap:6px}
+      .burger{display:block}
+    }
+
+    /* CTA y Botones */
+    .cta-row{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px; padding:12px 16px; border-radius:14px;
+      font-weight:700; text-decoration:none; border:0; cursor:pointer;
+      transition:transform .06s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    .btn.primary{background:linear-gradient(180deg, var(--green-100), var(--green-600)); color:#fff; box-shadow:var(--shadow)}
+    .btn.secondary{background:linear-gradient(180deg, var(--blue-200), var(--blue-400)); color:#00324a; font-weight:700}
+    .btn.white{background:#fff; color:var(--green-800); font-weight:700; border:1px solid rgba(0,0,0,.06)}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* FOOTER */
+    footer{
+      background:linear-gradient(180deg, var(--green-600), var(--green-800));
+      color:#eafff0; padding:28px 18px; margin-top:0; /* importante: pega el footer al main */
+    }
+    .footer-inner{max-width:var(--maxw); margin:auto; display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+
+    /* ===================================================
+    ESTILOS ESPECÍFICOS DE "PRÓXIMAMENTE" (Estético y REDUCIDO)
+    ===================================================
+    */
+    .coming-soon-hero {
+        min-height: calc(100vh - 78px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 60px 18px;
+        position: relative;
+        overflow: hidden;
+
+        background: 
+            radial-gradient(ellipse at top left, rgba(129, 199, 132, 0.2) 0%, transparent 50%),
+            radial-gradient(ellipse at bottom right, rgba(2, 136, 209, 0.15) 0%, transparent 60%);
+        background-color: var(--white);
+    }
+
+    .coming-soon-hero::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: radial-gradient(#d3e7d4 1px, transparent 1px);
+        background-size: 20px 20px;
+        opacity: 0.3;
+        z-index: 1;
+    }
+
+    .coming-soon-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px; /* Tarjeta más pequeña */
+        margin: 0 auto;
+        padding: 30px; /* Padding ajustado */
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: var(--radius);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        backdrop-filter: blur(5px);
+        animation: fadeIn 1s ease-out forwards;
+    }
+
+    /* Animaciones */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounceIn {
+        0% { transform: scale(0.3); opacity: 0; }
+        50% { transform: scale(1.2); opacity: 1; }
+        70% { transform: scale(0.9); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.03); }
+    }
+    @keyframes slideInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Icono */
+    .cs-icon {
+        font-size: 5.5rem; /* Icono ligeramente más pequeño para la tarjeta */
+        color: var(--green-600);
+        margin-bottom: 20px; /* Margen ajustado */
+        display: block;
+        animation: bounceIn 1s ease-out forwards, pulse 2s infinite ease-in-out 1s;
+        animation-delay: 0.5s;
+        opacity: 0;
+    }
+
+    /* Títulos */
+    .cs-title {
+        font-size: clamp(36px, 7vw, 60px); /* Título ajustado */
+        color: var(--blue-700);
+        margin-bottom: 8px; /* Margen ajustado */
+        font-weight: 900;
+        text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.1);
+        animation: slideInUp 1s ease-out forwards;
+        animation-delay: 0.8s;
+        opacity: 0;
+    }
+
+    .cs-subtitle {
+        font-size: clamp(20px, 3.5vw, 30px); /* Subtítulo ajustado */
+        color: var(--green-800);
+        margin-bottom: 25px; /* Margen ajustado */
+        font-weight: 700;
+        animation: slideInUp 1s ease-out forwards;
+        animation-delay: 1.1s;
+        opacity: 0;
+    }
+
+    .cs-description {
+        font-size: 1rem; /* Descripción ligeramente más pequeña */
+        line-height: 1.5;
+        max-width: 500px; /* Ancho de la descripción dentro de la tarjeta */
+        margin: 0 auto 30px; /* Margen ajustado */
+        color: var(--ink);
+        opacity: 0.85;
+        animation: fadeIn 1s ease-out forwards;
+        animation-delay: 1.4s;
+        opacity: 0;
+    }
+
+    /* Botones */
+    .btn.outline {
+        background: transparent;
+        color: var(--blue-700);
+        border: 2px solid var(--blue-700);
+        box-shadow: none;
+        padding: 10px 20px;
+        animation: fadeIn 1s ease-out forwards;
+        animation-delay: 1.6s;
+        opacity: 0;
+    }
+    .btn.outline:hover {
+        background: var(--blue-700);
+        color: var(--white);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(21, 101, 192, 0.2);
+    }
+    
+    .cta-row .btn.primary {
+        animation: fadeIn 1s ease-out forwards;
+        animation-delay: 1.6s;
+        opacity: 0;
+    }
+
+    @media (max-width: 768px) {
+        .coming-soon-content {
+            padding: 25px; /* Más pequeño para móviles */
+            max-width: 90%; /* Se adapta a la pantalla */
+        }
+        .cs-icon {
+            font-size: 4rem; /* Icono más pequeño en móvil */
+            margin-bottom: 15px;
+        }
+        .cs-title {
+            font-size: clamp(30px, 6vw, 48px);
+            margin-bottom: 5px;
+        }
+        .cs-subtitle {
+            font-size: clamp(18px, 3vw, 24px);
+            margin-bottom: 20px;
+        }
+        .cs-description {
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+    }
+  </style>
+
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="Ir al inicio">
+      <img src="img/logo.png" alt="Logo GreenAction4Change" class="logo">
+      <span class="brand-name">GreenAction4Change</span>
+    </a>
+
+    <button class="burger" aria-label="Abrir menú" onclick="toggleMenu()">☰</button>
+    <div id="navLinks" class="links">
+      <a href="index.html">Inicio</a>
+      <a href="retos.html">Retos</a> 
+      <a href="arbol.html">Mi Árbol</a>
+      <a href="futuro.html" class="active">GreenMap</a> 
+      <a href="ecoaventuras.html">EcoAventuras</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="futuro.html">Comunidad</a>
+    </div>
+  </div>
+</nav>
+
+<main class="coming-soon-hero">
+  <div class="wrap coming-soon-content">
+    
+    <i class="fas fa-hourglass-half cs-icon"></i> 
+
+    <h1 class="cs-title">¡Gran Novedad en Camino!</h1>
+    
+    <p class="cs-subtitle">
+        Esta función estará disponible muy pronto para ti.
+    </p>
+
+    <p class="cs-description">
+        Estamos puliendo cada detalle para ofrecerte una experiencia increíble. 
+        Prepárate para descubrir nuevas formas de impactar positivamente 
+        el medio ambiente y ganar más GreenPoints. ¡La espera valdrá la pena!
+    </p>
+
+    <div class="cta-row">
+        <a class="btn primary" href="retos.html">
+            Explorar Retos Actuales
+        </a>
+        <a class="btn outline" href="index.html">
+            Volver a Inicio
+        </a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <strong>GreenAction4Change</strong>
+    <span>“Cada misión cuenta, cada acción transforma”.</span>
+    <a class="btn white" href="retos.html">Empieza ahora</a>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+</script>
+</body>
+</html>

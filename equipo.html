@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenAction4Change - Plantilla</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="equipo.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand" aria-label="Ir al inicio">
+      <img src="img/logo.png" alt="Logo GreenAction4Change" class="logo">
+      <span class="brand-name">GreenAction4Change</span>
+    </a>
+
+    <button class="burger" aria-label="Abrir menú" onclick="toggleMenu()">☰</button>
+    <div id="navLinks" class="links">
+      <a href="index.html">Inicio</a>
+      <a href="retos.html" class="active">Retos</a> 
+      <a href="arbol.html">Mi Árbol</a>
+      <a href="futuro.html">GreenMap</a>
+      <a href="ecoaventuras.html">EcoAventuras</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="futuro.html">Comunidad</a>
+    </div>
+  </div>
+</nav>
+
+<section id="equipo" class="alt">
+    <div class="wrap">
+        <h1 class="section-title" style="font-size: clamp(30px, 5vw, 40px); color: var(--green-800); text-align: center; margin-bottom: 12px;">Conoce a los Creadores 🌱</h1>
+        <p class="muted" style="text-align: center; max-width: 800px; margin: 0 auto 50px;">Somos un equipo compacto y apasionado, uniendo la tecnología y la sostenibilidad para hacer del impacto positivo un hábito diario.</p>
+
+        <div class="team-grid">
+
+            <article class="member-card" aria-label="Perfil de Ana González">
+                <img src="img/pau.jpeg" alt="Foto " loading="lazy">
+                <h3>Paula Castillo</h3>
+                <span class="role">Programación y Desarrollo</span>
+                <p>Tengo 14 años, estudio en The Oxford School. Me encanta la programación, el diseño gráfico y la creación de circuitos.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="LinkedIn de Ana"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter de Ana"><i class="fab fa-twitter"></i></a>
+                </div>
+            </article>
+
+            <article class="member-card" aria-label="Perfil de David Herrera">
+                <img src="img/santi.jpeg" alt="Foto " loading="lazy">
+                <h3>Santiago Gonzalez</h3>
+                <span class="role">Programación y Diseño 3D </span>
+                <p>Tengo 12 años, estudio en The Oxford School. Me gusta el diseño 3D y el armado y la programación.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Github de David"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn de David"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </article>
+
+        </div>
+        
+
+<footer>
+  <div class="wrap footer-inner">
+    <strong>GreenAction4Change</strong>
+    <span>“Cada misión cuenta, cada acción transforma”.</span>
+    <a class="btn white" href="retos.html">Empieza ahora</a>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+
+
+</script>
+</body>
+</html>
