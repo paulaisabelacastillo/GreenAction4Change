@@ -1,466 +1,379 @@
 <!DOCTYPE html>
-<html lang="es">
+<html class="light" lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GreenAction4Change</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-
-  <style>
-    /* Estilos específicos para las secciones dinámicas (Retos y Ranking) */
-    .mission-list {
-        display: grid;
-        gap: 12px;
-        margin-bottom: 20px;
-    }
-    .mission-item {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 10px 14px;
-        border-radius: 12px;
-        background: var(--white);
-        border: 1px solid rgba(46,125,50,.15);
-        cursor: pointer;
-    }
-    .mission-item input[type="checkbox"] {
-        width: 18px;
-        height: 18px;
-        accent-color: var(--green-600);
-        cursor: pointer;
-    }
-    .mission-item label {
-        flex-grow: 1;
-        margin: 0;
-        font-weight: 500;
-    }
-    .progress-bar-container {
-        margin: 20px 0;
-    }
-    .progress-bar-label {
-        font-weight: 600;
-        margin-bottom: 8px;
-        color: var(--green-800);
-    }
-    .table td.is-user {
-        background: var(--blue-200); /* Color de resaltado para el usuario */
-        font-weight: 700;
-    }
-    .table td .badge {
-        font-weight: 700;
-        padding: 4px 8px;
-        border-radius: 6px;
-        font-size: 0.8rem;
-    }
-    .table td .badge.gold { background: #FFD700; color: #5a4000; }
-    .table td .badge.silver { background: #C0C0C0; color: #444; }
-    .table td .badge.bronze { background: #CD7F32; color: #fff; }
-    .table td .badge.diamond { background: #00BCD4; color: #fff; }
-  </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GreenAction4Change - Inicio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "primary": "#006b5f", "secondary": "#006591", "primary-container": "#2dd4bf", "background": "#f7f9fb", "on-background": "#191c1e"
+            },
+            "fontFamily": { "display": ["Space Grotesk"], "body-md": ["Lexend"] }
+          }
+        }
+      }
+</script>
+<style>
+      .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.5); }
+      .bg-mesh { background-color: #f7f9fb; background-image: radial-gradient(at 0% 0%, rgba(45, 212, 191, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(63, 216, 110, 0.1) 0px, transparent 50%); }
+      .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+      .modal.show { display: flex; }
+</style>
 </head>
-<body>
+<body class="bg-mesh font-body-md text-on-background min-h-screen">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="#inicio" class="brand" aria-label="Ir al inicio">
-      <img src="img/logo.png" alt="Logo GreenAction4Change" class="logo">
-      <span class="brand-name">GreenAction4Change</span>
-    </a>
+<!-- MODAL PERFIL -->
+<div id="modal-profile" class="modal">
+    <div class="glass-card max-w-lg w-full p-8 rounded-[2rem] shadow-2xl m-4 relative text-center border border-teal-100">
+        <button onclick="closeProfile()" class="absolute top-5 right-5 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">close</span></button>
+        
+        <div class="flex items-center gap-6 text-left mb-8 pb-6 border-b border-slate-100">
+            <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center text-primary border-4 border-white shadow-inner">
+                <span class="material-symbols-outlined text-5xl">person</span>
+            </div>
+            <div>
+                <h2 class="font-display text-3xl font-bold text-slate-800" id="prof-nombre-titulo">Usuario</h2>
+                <p class="text-slate-500" id="prof-email-sub">Cargando correo...</p>
+                <span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Agente de Cambio</span>
+            </div>
+        </div>
 
-    <button class="burger" aria-label="Abrir menú" onclick="toggleMenu()">☰</button>
-    <div id="navLinks" class="links">
-      <a href="index.html">Inicio</a>
-      <a href="retos.html" class="active">Retos</a> 
-      <a href="arbol.html">Mi Árbol</a>
-      <a href="futuro.html">GreenMap</a>
-      <a href="ecoaventuras.html">EcoAventuras</a>
-      <a href="ranking.html">Ranking</a>
-      <a href="futuro.html">Comunidad</a>
-    </div>
-  </div>
-</nav>
+        <!-- Panel de Puntos -->
+        <div class="bg-white/50 rounded-2xl p-6 mb-8 border border-slate-100 shadow-sm">
+            <p class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-1">Tus Puntos Acumulados</p>
+            <div class="flex items-center justify-center gap-3">
+                <span class="material-symbols-outlined text-4xl text-amber-500">star</span>
+                <p class="font-display text-5xl font-bold text-primary" id="prof-puntos">0</p>
+                <p class="text-xl font-bold text-teal-700 mt-3">GreenPoints</p>
+            </div>
+        </div>
 
-<header id="inicio" class="hero">
-  <div class="hero-inner">
-    <div>
-      <h1 class="h-title">GreenAction4Change</h1>
-      <p class="h-slogan">Con cada misión digital gana una semilla por un planeta más verde.</p>
-      <div class="cta-row">
-        <a href="retos.html" class="btn primary">Empieza tu misión 🌱</a>
-        <a href="#greenmap" class="btn secondary">Ver impacto en GreenMap 🌍</a>
-      </div>
+        <!-- Datos Detallados -->
+        <h3 class="text-left font-bold text-slate-700 mb-4 px-1">Datos de tu Cuenta</h3>
+        <div class="grid grid-cols-2 gap-4 text-left">
+            <div class="p-4 bg-white/40 rounded-xl border border-slate-100">
+                <p class="text-xs font-bold text-slate-400 uppercase">Edad</p>
+                <p id="prof-edad" class="font-bold text-slate-700">-</p>
+            </div>
+            <div class="p-4 bg-white/40 rounded-xl border border-slate-100">
+                <p class="text-xs font-bold text-slate-400 uppercase">Género</p>
+                <p id="prof-genero" class="font-bold text-slate-700">-</p>
+            </div>
+            <div class="p-4 bg-white/40 rounded-xl border border-slate-100 col-span-2">
+                <p class="text-xs font-bold text-slate-400 uppercase">País</p>
+                <p id="prof-pais" class="font-bold text-slate-700">-</p>
+            </div>
+        </div>
+        
+        <button id="btn-logout-modal" class="mt-10 w-full py-3.5 rounded-xl bg-slate-100 text-slate-600 font-bold hover:bg-red-50 hover:text-red-600 transition-colors">Cerrar Sesión</button>
     </div>
-    <div class="card-hero" aria-label="Datos curiosos sobre el medio ambiente">
-      <h3>Datos Curiosos</h3>
-      <div class="stat"><i>💧</i> Un grifo goteando puede malgastar más de 15,000 litros de agua al año.</div>
-      <div class="stat"><i>🌬️</i> Un solo árbol adulto puede absorber hasta 22 kg de CO2 al año.</div>
-      <div class="stat"><i>🔋</i> Reciclar una sola lata de aluminio ahorra suficiente energía para ver televisión durante 3 horas.</div>
+</div>
+
+<!-- MODAL AUTENTICACIÓN -->
+<div id="modal-auth" class="modal">
+    <div class="glass-card max-w-md w-full p-8 rounded-3xl shadow-2xl m-4 relative">
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">close</span></button>
+        
+        <div id="view-register">
+            <h2 class="font-display text-2xl font-bold mb-6 text-primary text-center">Crea tu Perfil Eco</h2>
+            <div class="space-y-4">
+                <input type="text" id="reg-nombre" placeholder="Nombre completo" class="w-full rounded-xl border-slate-200 focus:ring-primary">
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="number" id="reg-edad" placeholder="Edad" class="rounded-xl border-slate-200">
+                    <select id="reg-genero" class="rounded-xl border-slate-200">
+                        <option value="">Género</option>
+                        <option value="F">Femenino</option>
+                        <option value="M">Masculino</option>
+                        <option value="O">Otro</option>
+                    </select>
+                </div>
+                <input type="email" id="reg-email" placeholder="Correo Electrónico (Gmail)" class="w-full rounded-xl border-slate-200">
+                <input type="password" id="reg-password" placeholder="Contraseña" class="w-full rounded-xl border-slate-200">
+                
+                <select id="reg-pais" class="w-full rounded-xl border-slate-200 focus:ring-primary">
+                    <option value="" disabled selected>Selecciona tu país</option>
+                    <option value="Panamá">Panamá</option>
+                    <option value="Argentina">Argentina</option>
+                    <option value="Bolivia">Bolivia</option>
+                    <option value="Brasil">Brasil</option>
+                    <option value="Chile">Chile</option>
+                    <option value="Colombia">Colombia</option>
+                    <option value="Costa Rica">Costa Rica</option>
+                    <option value="Cuba">Cuba</option>
+                    <option value="Ecuador">Ecuador</option>
+                    <option value="El Salvador">El Salvador</option>
+                    <option value="España">España</option>
+                    <option value="Guatemala">Guatemala</option>
+                    <option value="Honduras">Honduras</option>
+                    <option value="México">México</option>
+                    <option value="Nicaragua">Nicaragua</option>
+                    <option value="Paraguay">Paraguay</option>
+                    <option value="Perú">Perú</option>
+                    <option value="Puerto Rico">Puerto Rico</option>
+                    <option value="República Dominicana">República Dominicana</option>
+                    <option value="Uruguay">Uruguay</option>
+                    <option value="Venezuela">Venezuela</option>
+                    <option value="Otro">Otro</option>
+                </select>
+
+                <button id="btn-signup" class="w-full bg-primary text-white py-3 rounded-xl font-bold hover:scale-[1.02] transition-transform">Registrarme 🌱</button>
+                <p class="text-center text-sm text-slate-500 mt-4">¿Ya tienes cuenta? <button onclick="toggleAuth('login')" class="text-secondary font-bold">Inicia sesión</button></p>
+            </div>
+        </div>
+
+        <div id="view-login" class="hidden">
+            <h2 class="font-display text-2xl font-bold mb-6 text-secondary text-center">Bienvenido de nuevo</h2>
+            <div class="space-y-4">
+                <input type="email" id="login-email" placeholder="Correo Electrónico" class="w-full rounded-xl border-slate-200">
+                <input type="password" id="login-password" placeholder="Contraseña" class="w-full rounded-xl border-slate-200">
+                <button id="btn-login" class="w-full bg-secondary text-white py-3 rounded-xl font-bold">Entrar 🚀</button>
+                <p class="text-center text-sm text-slate-500 mt-4">¿No tienes cuenta? <button onclick="toggleAuth('register')" class="text-primary font-bold">Regístrate</button></p>
+            </div>
+        </div>
     </div>
-  </div>
+</div>
+
+<header class="sticky top-0 z-50 flex justify-between items-center px-8 py-3 max-w-7xl mx-auto bg-white/80 backdrop-blur-[20px] rounded-full mt-4 border border-white/50 shadow-lg">
+    <div class="flex items-center gap-4 shrink-0">
+        <img src="img/logo.png" alt="logo" class="w-12 h-12 object-contain">
+        <span class="text-xl font-bold bg-gradient-to-r from-teal-500 to-emerald-400 bg-clip-text text-transparent font-display tracking-tight">GreenAction4Change</span>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="text-teal-600 border-b-2 border-teal-500 text-sm font-bold whitespace-nowrap">Inicio</a>
+        <a href="prox.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Mi Árbol</a>
+        <a href="retos.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Retos</a>
+        <a href="prox.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Mapa Verde</a>
+        <a href="ecoaventuras.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">EcoAventuras</a>
+        <a href="comunidad.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Comunidad</a>
+        <a href="ranking.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Ranking</a>
+        <a href="recompensas.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Recompensas</a>
+    </nav>
+
+    <div class="flex items-center gap-4 shrink-0">
+        <button id="login-btn-nav" onclick="openModal('login')" class="text-slate-600 hover:text-teal-500 text-sm font-bold transition-colors whitespace-nowrap">Iniciar Sesión</button>
+        <button id="user-btn" onclick="openModal('register')" class="bg-primary text-white px-6 py-2 rounded-full text-sm font-bold shadow-md hover:scale-105 transition-all whitespace-nowrap">Registro</button>
+    </div>
 </header>
 
-<section id="mision" class="alt">
-  <div class="wrap">
-    <h2 class="section-title">Nuestra Misión</h2>
-    <p class="muted">Buscamos crear una comunidad global comprometida con la acción ambiental, transformando pequeñas acciones cotidianas en un impacto real y cuantificable para nuestro planeta.</p>
-    <a href="equipo.html" class="btn white">Conoce a los Creadores 👩‍💻</a>
-  </div>
-</section>
+<main class="max-w-7xl mx-auto px-6 py-12">
+    <!-- SECCIÓN HERO -->
+    <section id="inicio" class="flex flex-col lg:flex-row items-center justify-between gap-12 mb-20">
+        <div class="lg:w-1/2 space-y-8">
+            <span class="inline-block px-4 py-1 rounded-full bg-secondary-container/20 text-secondary font-bold text-sm tracking-widest">REVOLUCIÓN ECO-TECH</span>
+            <h1 class="font-display text-6xl font-bold leading-tight">Siembra el <span class="text-primary italic">Futuro Digital</span></h1>
+            <p class="text-xl text-slate-600 leading-relaxed">Con cada misión digital gana una semilla por un planeta más verde.</p>
+            <div class="flex gap-4">
+                <button onclick="openModal('register')" class="bg-primary text-white px-8 py-4 rounded-full font-bold shadow-xl hover:shadow-primary/20 transition-all">Empieza tu misión 🌱</button>
+                <button class="border-2 border-primary text-primary px-8 py-4 rounded-full font-bold hover:bg-primary hover:text-white transition-all">Ver impacto en MapaVerde 🌍</button>
+            </div>
+        </div>
+        <div class="lg:w-1/2 relative glass-card p-4 rounded-xl">
+            <img class="w-full h-auto rounded-lg shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPEY3inKR3QESWAMcSa1e7nP-vY9B-8pYWOxr2KSx6dTVTprx2LPpDgboVuJE_Luc9B6HZKRzOqp7kFvOVukhQRmP2QN1tW3cSYXI9uLblfKkuIJVz8vd6NjrTO_FfLzXow4SYMicR0dEMrfhZh_DGi7ZjgCdv6OCJsHYi3_uqPZmZOQpXBwp7w9byEU0L034jqLEKmp9xJAysNLq0ORra0_IV0OYK5BXd_r4vaNejGfn1CxXd7Rk7EPVeoAZxO5N3faZ3oORGrzQ"/>
+        </div>
+    </section>
 
-<section id="retos">
-  <div class="wrap">
-    <h2 class="section-title">✨ Retos Diarios (EcoMisiones 24h)</h2>
-    <p class="muted">Completa las siguientes misiones para ganar puntos y semillas. ¡Cambiamos cada día!</p>
-    
-    <div class="card">
-        <form id="mission-form">
-            <div id="daily-missions" class="mission-list">
+    <!-- NUESTRA MISIÓN -->
+    <section id="mision" class="text-center py-20 bg-primary/5 rounded-[3rem] px-6 mb-20">
+        <h2 class="font-display text-4xl font-bold text-primary mb-6">Nuestra Misión</h2>
+        <p class="text-xl text-slate-600 max-w-4xl mx-auto leading-relaxed">Buscamos crear una comunidad global comprometida con la acción ambiental, transformando pequeñas acciones cotidianas en un impacto real y cuantificable para nuestro planeta.</p>
+    </section>
+
+    <!-- DATOS CURIOSOS -->
+    <section id="datos-curiosos" class="mb-20">
+        <div class="glass-card p-10 rounded-[3rem] border-primary/20 shadow-xl">
+            <h3 class="font-display text-3xl font-bold text-primary mb-10 text-center italic">¿Sabías que?</h3>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="flex flex-col items-center text-center space-y-4">
+                    <span class="text-5xl">💧</span>
+                    <p class="text-slate-600 font-medium text-lg leading-relaxed">Un grifo goteando puede malgastar más de 15,000 litros de agua al año.</p>
                 </div>
-            
-            <div class="progress-bar-container">
-                <div class="progress-bar-label">Progreso del Reto: <span id="progress-text">0%</span></div>
-                <div class="progress" aria-label="Progreso de misiones">
-                    <span id="progressBar" style="width:0%"></span>
+                <div class="flex flex-col items-center text-center space-y-4">
+                    <span class="text-5xl">🌬️</span>
+                    <p class="text-slate-600 font-medium text-lg leading-relaxed">Un solo árbol adulto puede absorber hasta 22 kg de CO2 al año.</p>
+                </div>
+                <div class="flex flex-col items-center text-center space-y-4">
+                    <span class="text-5xl">🔋</span>
+                    <p class="text-slate-600 font-medium text-lg leading-relaxed">Reciclar una sola lata de aluminio ahorra energía suficiente para ver televisión durante 3 horas.</p>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div style="margin-top: 20px;">
-                <button type="submit" class="btn primary" id="submit-mission">Completar Reto y Sumar Puntos 🌱</button>
+    <!-- FUNCIONES -->
+    <section id="preview-secciones" class="py-12">
+        <h2 class="font-display text-4xl font-bold text-center mb-16 text-slate-800">Explora el Ecosistema</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="glass-card p-8 rounded-3xl hover:border-primary transition-all group border border-slate-100 shadow-sm">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">task_alt</span>
+                </div>
+                <h4 class="font-display text-xl font-bold mb-3">Retos Diarios</h4>
+                <p class="text-slate-500 text-sm mb-6">Desafíos que haces. Ej: recolecta 5 botellas de plástico y recíclalas.</p>
+                <button class="text-primary font-bold text-sm flex items-center gap-2">Conocer sobre Retos <span class="material-symbols-outlined text-xs">arrow_forward</span></button>
             </div>
-        </form>
-        
-        <div id="mission-message" style="display: none; padding:15px; background:var(--green-100); color:var(--green-800); border-radius:var(--radius); margin-top:15px; font-weight:600; text-align:center;"></div>
+            <div class="glass-card p-8 rounded-3xl hover:border-primary transition-all group border border-slate-100 shadow-sm">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">park</span>
+                </div>
+                <h4 class="font-display text-xl font-bold mb-3">Mi Árbol</h4>
+                <p class="text-slate-500 text-sm mb-6">Tu ecosistema digital crece con cada acción positiva. Mira cómo tu árbol pasa de Semilla a Bosque Antiguo.</p>
+                <button class="text-primary font-bold text-sm flex items-center gap-2">Conocer sobre Mi Árbol <span class="material-symbols-outlined text-xs">arrow_forward</span></button>
+            </div>
+            <div class="glass-card p-8 rounded-3xl hover:border-primary transition-all group border border-slate-100 shadow-sm">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">map</span>
+                </div>
+                <h4 class="font-display text-xl font-bold mb-3">Mapa Verde</h4>
+                <p class="text-slate-500 text-sm mb-6">Función a futuro: mapa de todos los puntos de reciclaje en Panamá.</p>
+                <button class="text-primary font-bold text-sm flex items-center gap-2">Conocer sobre Mapa Verde <span class="material-symbols-outlined text-xs">arrow_forward</span></button>
+            </div>
+            <div class="glass-card p-8 rounded-3xl hover:border-primary transition-all group border border-slate-100 shadow-sm">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">sports_esports</span>
+                </div>
+                <h4 class="font-display text-xl font-bold mb-3">EcoAventuras</h4>
+                <p class="text-slate-500 text-sm mb-6">Juegos como "Clasifica y gana". Selecciona la categoría correcta para los objetos.</p>
+                <button class="text-primary font-bold text-sm flex items-center gap-2">Conocer sobre Juegos <span class="material-symbols-outlined text-xs">arrow_forward</span></button>
+            </div>
+            <div class="glass-card p-8 rounded-3xl hover:border-primary transition-all group border border-slate-100 shadow-sm">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">groups</span>
+                </div>
+                <h4 class="font-display text-xl font-bold mb-3">Comunidad</h4>
+                <p class="text-slate-500 text-sm mb-6">Únete a la red global de agentes de cambio y comparte tus logros ambientales.</p>
+                <button class="text-primary font-bold text-sm flex items-center gap-2">Conocer sobre Comunidad <span class="material-symbols-outlined text-xs">arrow_forward</span></button>
+            </div>
+            <div class="glass-card p-8 rounded-3xl hover:border-primary transition-all group border border-slate-100 shadow-sm">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">leaderboard</span>
+                </div>
+                <h4 class="font-display text-xl font-bold mb-3">Ranking</h4>
+                <p class="text-slate-500 text-sm mb-6">Tabla de posiciones basada en puntos de misiones: Bronce, Plata, Oro y Diamante.</p>
+                <button class="text-primary font-bold text-sm flex items-center gap-2">Conocer sobre Ranking <span class="material-symbols-outlined text-xs">arrow_forward</span></button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="mt-20 border-t border-slate-200 py-16 bg-white/50">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <p class="text-xs font-bold text-slate-400 mb-10 uppercase tracking-widest">Alianzas que transforman</p>
+        <div class="flex flex-wrap justify-center items-center gap-16 transition-all">
+            <img src="img/logox.png" alt="XplorBot" class="h-20 object-contain hover:scale-110 transition-transform">
+            <img src="img/logot.png" alt="Teen4STEAM" class="h-20 object-contain hover:scale-110 transition-transform">
+            <img src="img/tekins.jpeg" alt="Teekins" class="h-20 object-contain hover:scale-110 transition-transform">
+        </div>
+        <p class="mt-12 text-xs text-slate-400">© GreenAction4Change </p>
     </div>
-    
-    <div class="grid cards" style="margin-top: 30px;">
-      <article class="card">
-        <span class="pill blue">Comunidad</span>
-        <h3>Reto 500</h3>
-        <p>Si 500 personas completan la misión de hoy, ¡se desbloquea recompensa!</p>
-        <a class="btn link" href="retos.html">Ver más →</a>
-      </article>
-      <article class="card">
-        <span class="pill brown">Temático</span>
-        <h3>Semana Sin Plástico</h3>
-        <p>Logra 7 tareas y gana una insignia exclusiva.</p>
-        <a class="btn link" href="retos.html">Ver más →</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="arbol" class="alt">
-  <div class="wrap">
-    <h2 class="section-title">Mi Árbol</h2>
-    <p class="muted">Cada misión suma semillas. Cuando actúas, tu árbol crece.</p>
-    <div class="card">
-      <h3>Progreso de crecimiento</h3>
-      <div class="progress" aria-label="Progreso del árbol"><span id="tree-progress" style="width:0%"></span></div>
-      <p class="muted small"><span id="tree-percent">0%</span> de crecimiento · <span id="tree-seeds">0</span> semillas acumuladas</p>
-      <a class="btn link" href="arbol.html">Ver más →</a>
-    </div>
-  </div>
-</section>
-
-<section id="greenmap">
-  <div class="wrap">
-    <h2 class="section-title">GreenMap</h2>
-    <p class="muted">Visualiza el impacto colectivo: árboles sembrados, reciclaje y ahorro de agua.</p>
-    <div class="map" role="img" aria-label="Mapa ilustrativo del impacto"></div>
-    <div style="margin-top:12px">
-      <a class="btn link" href="greenmap.html">Ver más →</a>
-    </div>
-  </div>
-</section>
-
-<section id="ecoaventuras" class="alt">
-  <div class="wrap">
-    <h2 class="section-title">EcoAventuras</h2>
-    <p class="muted">Cápsulas educativas con mini-videos, trivias y juegos.</p>
-    <div class="grid cards">
-      <div class="card"><h3>Huella de Carbono</h3><p>Aprende a medirla y reducirla con retos simples.</p><a class="btn link" href="ecoaventuras.html">Ver más →</a></div>
-      <div class="card"><h3>Separación de Basura</h3><p>Clasifica como un pro con GreenBot.</p><a class="btn link" href="ecoaventuras.html">Ver más →</a></div>
-      <div class="card"><h3>Océanos Limpios</h3><p>Descubre el impacto del plástico.</p><a class="btn link" href="ecoaventuras.html">Ver más →</a></div>
-    </div>
-  </div>
-</section>
-
-<section id="ranking">
-  <div class="wrap">
-    <h2 class="section-title">🏆 Ranking Global</h2>
-    <p class="muted">Tabla de posiciones basada en puntos de misiones: Bronce, Plata, Oro, Diamante.</p>
-    
-    <div class="card" style="padding:15px; margin-bottom: 20px;">
-        <label for="username" class="muted small" style="display:block; margin-bottom: 8px;">Tu Nombre en el Ranking:</label>
-        <input type="text" style="padding: 8px; border-radius: 8px; border: 1px solid #ccc;" id="username" placeholder="Escribe tu nombre">
-        <button class="btn secondary" onclick="saveName()" style="padding: 8px 12px; margin-left: 10px;">Guardar</button>
-        <p class="muted small" style="margin-top: 8px;">Puntos acumulados: <strong id="user-points">0</strong></p>
-    </div>
-
-    <div class="card" style="padding:0">
-      <table class="table" aria-label="Tabla de posiciones">
-        <thead><tr><th>#</th><th>Usuario</th><th>Puntos</th><th>Rango</th></tr></thead>
-        <tbody id="leaderboardBody">
-          </tbody>
-      </table>
-      <div style="padding:12px"><a class="btn link" href="ranking.html">Ver Ranking Completo →</a></div>
-    </div>
-  </div>
-</section>
-
-<section id="comunidad" class="alt">
-  <div class="wrap">
-    <h2 class="section-title">Comunidad</h2>
-    <p class="muted">Comparte tus logros con <strong>#GreenAction</strong> y únete a retos colectivos.</p>
-    <div class="grid cards">
-      <div class="card"><h3>Comparte</h3><p>Publica tu avance y motiva a otros.</p><a class="btn link" href="comunidad.html">Ver más →</a></div>
-      <div class="card"><h3>Alianzas</h3><p>Escuelas, ONGs y empresas por un mismo objetivo.</p><a class="btn link" href="comunidad.html">Ver más →</a></div>
-      <div class="card"><h3>Eventos</h3><p>Limpiezas de playa, siembras y ferias ambientales.</p><a class="btn link" href="comunidad.html">Ver más →</a></div>
-    </div>
-  </div>
-</section>
-
-
-
-<footer>
-  <div class="wrap footer-inner">
-    <strong>GreenAction4Change</strong>
-    <span>“Cada misión cuenta, cada acción transforma”.</span>
-    <a class="btn white" href="#retos">Empieza ahora</a>
-  </div>
 </footer>
 
-<script>
-  function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+  import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
 
-  // Variables y Lógica Central
-  const missionSets = [
-    ["Recolecta al menos 5 botellas plásticas y recíclalas.", "Apaga luces que no uses durante el día.", "Publica una historia ecológica usando el hashtag #EcoMisión"],
-    ["Camina o usa bicicleta en vez de carro hoy.", "Reusa una bolsa de tela para tus compras.", "Cuéntale a alguien sobre los efectos del plástico."],
-    ["Planta una semilla o cuida una planta en casa.", "Evita usar agua en exceso al lavar platos.", "Desconecta cargadores que no estés usando."]
-  ];
-
-  function getRank(points) {
-      if (points >= 3000) return { name: "Diamante", badge: "💎 Diamante", class: "diamond" };
-      if (points >= 2000) return { name: "Oro", badge: "🥇 Oro", class: "gold" };
-      if (points >= 1000) return { name: "Plata", badge: "🥈 Plata", class: "silver" };
-      if (points >= 500) return { name: "Bronce", badge: "🥉 Bronce", class: "bronze" };
-      return { name: "Principiante", badge: "🌱 Principiante", class: "" };
-  }
-  
-  // --- LÓGICA DE RETOS (MISIONES) ---
-
-  function getMissionSet() {
-    const now = new Date();
-    // Rotación diaria basada en el día UTC
-    const dayIndex = Math.floor(now.getTime() / (1000 * 60 * 60 * 24)) % missionSets.length;
-    return missionSets[dayIndex];
-  }
-
-  function updateProgress() {
-    const checks = document.querySelectorAll('#daily-missions input[type="checkbox"]');
-    const total = checks.length;
-    let completed = 0;
-    checks.forEach(ch => { if (ch.checked) completed++; });
-    
-    const percent = Math.round((completed / total) * 100);
-    const bar = document.getElementById("progressBar");
-    const text = document.getElementById("progress-text");
-    
-    if (bar) bar.style.width = percent + "%";
-    if (text) text.innerText = percent + "%";
-  }
-
-  function displayMissions() {
-    const container = document.getElementById("daily-missions");
-    if (container) {
-        const missions = getMissionSet();
-        container.innerHTML = missions.map((m, i) => `
-          <label class="mission-item">
-            <input type="checkbox" value="" id="check${i}" onchange="updateProgress()">
-            ${m}
-          </label>`).join("");
-    }
-    updateProgress();
-  }
-  
-  function checkMissionStatus() {
-      const today = new Date().toDateString();
-      const completedDate = localStorage.getItem("missionsCompletedDate");
-      const form = document.getElementById("mission-form");
-      const message = document.getElementById("mission-message");
-
-      if (completedDate === today) {
-          if (form) form.style.display = "none";
-          if (message) {
-              message.innerText = "✅ ¡Ya completaste las misiones de hoy! Vuelve mañana por nuevos retos.";
-              message.style.display = "block";
-          }
-      } else {
-          displayMissions();
-      }
-  }
-
-  document.getElementById("mission-form")?.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const checks = document.querySelectorAll('#daily-missions input[type="checkbox"]');
-    let completed = 0;
-    checks.forEach(ch => { if (ch.checked) completed++; });
-    
-    // Suma los puntos (100 puntos y 1 semilla por misión completada)
-    const pointsGained = completed * 100; 
-    const seedsGained = completed;
-
-    const currentPoints = parseInt(localStorage.getItem("ecoPoints")) || 0;
-    const currentSeeds = parseInt(localStorage.getItem("ecoSeeds")) || 0;
-
-    localStorage.setItem("ecoPoints", currentPoints + pointsGained);
-    localStorage.setItem("ecoSeeds", currentSeeds + seedsGained);
-
-    document.getElementById("mission-form").style.display = "none";
-    document.getElementById("mission-message").innerText = `🎉 ¡Reto completado! Ganaste ${pointsGained} puntos y ${seedsGained} semillas.`;
-    document.getElementById("mission-message").style.display = "block";
-    
-    localStorage.setItem("missionsCompletedDate", new Date().toDateString());
-    
-    // Actualizar todas las secciones después de ganar puntos
-    initializeAllData();
-    renderLeaderboard();
-  });
-
-
-  // --- LÓGICA DE RANKING ---
-
-  function saveName() {
-    const usernameInput = document.getElementById("username");
-    if (usernameInput) {
-      const username = usernameInput.value.trim();
-      if (username.length > 0) {
-        localStorage.setItem("ecoUsername", username);
-        renderLeaderboard();
-      } else {
-        alert("Escribe un nombre válido");
-      }
-    }
-  }
-
-  function renderLeaderboard() {
-    const points = parseInt(localStorage.getItem("ecoPoints")) || 0;
-    const name = localStorage.getItem("ecoUsername") || "Tú 💚";
-    
-    const fakeLeaders = [
-      { name: "EcoWarrior87", pts: 3240, isUser: false },
-      { name: "PlanetaVerde", pts: 2980, isUser: false },
-      { name: "SantiEco", pts: 2410, isUser: false },
-      { name: "GreenGamer", pts: 1550, isUser: false },
-      { name: "LeoCoder", pts: 900, isUser: false },
-      { name: name, pts: points, isUser: true } 
-    ];
-
-    // Combinar el usuario con los líderes y ordenar
-    const finalLeaders = [];
-    let isUserInFake = false;
-    
-    fakeLeaders.forEach(leader => {
-        if(leader.name === name && leader.isUser) {
-            if(!isUserInFake) finalLeaders.push(leader); // Solo una instancia del usuario
-            isUserInFake = true;
-        } else if (leader.name !== name) {
-            finalLeaders.push(leader);
-        }
-    });
-
-    if (!isUserInFake) finalLeaders.push({ name: name, pts: points, isUser: true });
-    
-    finalLeaders.sort((a, b) => b.pts - a.pts); 
-    
-    const tbody = document.getElementById("leaderboardBody");
-    if (!tbody) return; 
-    tbody.innerHTML = "";
-    
-    // Mostrar solo los top 5 + el usuario (si no está en el top 5)
-    let leadersToShow = finalLeaders.slice(0, 5);
-    const userIndex = finalLeaders.findIndex(u => u.isUser);
-
-    if (userIndex >= 5 && userIndex !== -1) {
-        // Si el usuario no está en el top 5, agregamos un separador y al usuario
-        leadersToShow.push({ name: "...", pts: "", isSeparator: true });
-        leadersToShow.push(finalLeaders[userIndex]);
-    }
-
-    leadersToShow.forEach((user, i) => {
-        if(user.isSeparator) {
-            tbody.innerHTML += `<tr><td colspan="4" style="text-align:center; font-style:italic;">...</td></tr>`;
-            return;
-        }
-
-        const rankData = getRank(user.pts);
-        const rowClass = user.isUser ? 'is-user' : ''; 
-        const row = `<tr class="${rowClass}">
-          <td>${i + 1}</td>
-          <td class="${rowClass}">${user.name}</td>
-          <td class="${rowClass}">${user.pts}</td>
-          <td class="${rowClass}"><span class="badge ${rankData.class}">${rankData.badge}</span></td>
-        </tr>`;
-        tbody.innerHTML += row;
-    });
-  }
-  
-  // --- LÓGICA DE ÁRBOL Y DATOS DE USUARIO ---
-
-  function initializeAllData() {
-      const points = parseInt(localStorage.getItem("ecoPoints")) || 0;
-      const seeds = parseInt(localStorage.getItem("ecoSeeds")) || 0;
-      const name = localStorage.getItem("ecoUsername") || "";
-
-      // 1. RANKING (Input y Puntos del Usuario)
-      if (document.getElementById("username")) {
-          document.getElementById("username").value = name;
-      }
-      if (document.getElementById("user-points")) {
-          document.getElementById("user-points").innerText = points;
-      }
-      
-      // 2. ÁRBOL (Progreso)
-      const maxGrowthPoints = 5000; // Define el total de puntos para crecimiento completo
-      const growthPercent = Math.min(100, Math.round((points / maxGrowthPoints) * 100));
-
-      if (document.getElementById("tree-progress")) {
-          document.getElementById("tree-progress").style.width = growthPercent + "%";
-      }
-      if (document.getElementById("tree-percent")) {
-          document.getElementById("tree-percent").innerText = growthPercent + "%";
-      }
-      if (document.getElementById("tree-seeds")) {
-          document.getElementById("tree-seeds").innerText = seeds;
-      }
-  }
-
-  // --- INICIALIZACIÓN ---
-
-  // resaltar link activo según scroll (manteniendo tu lógica)
-  const sections = ['inicio','mision','retos','arbol','greenmap','ecoaventuras','ranking','comunidad','creadores'].map(id=>document.getElementById(id));
-  const links = [...document.querySelectorAll('.links a')];
-  const byId = id => links.find(a=>a.getAttribute('href') === '#'+id);
-  const onScroll = () => {
-    let current = 'inicio', offset = 110;
-    sections.forEach(sec => { if(sec && sec.getBoundingClientRect().top - offset <= 0) current = sec.id; });
-    links.forEach(a=>a.classList.remove('active'));
-    byId(current)?.classList.add('active');
+  const firebaseConfig = {
+    apiKey: "AIzaSyDo458AGcLeGdXryZXNSoNUPdBV3iCC3BU",
+    authDomain: "greenaction4change.firebaseapp.com",
+    projectId: "greenaction4change",
+    storageBucket: "greenaction4change.firebasestorage.app",
+    messagingSenderId: "643347847296",
+    appId: "1:643347847296:web:0ce28f7ff06c5757286e65",
+    measurementId: "G-M2TZ349G6M"
   };
-  document.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
-  
-  document.addEventListener('DOMContentLoaded', () => {
-    // Inicializar Local Storage si es la primera vez
-    if (localStorage.getItem("ecoPoints") === null) localStorage.setItem("ecoPoints", "0");
-    if (localStorage.getItem("ecoSeeds") === null) localStorage.setItem("ecoSeeds", "0");
 
-    checkMissionStatus();
-    initializeAllData();
-    renderLeaderboard();
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.saveUser = async () => {
+    const email = document.getElementById('reg-email').value;
+    const password = document.getElementById('reg-password').value;
+    const nombre = document.getElementById('reg-nombre').value;
+    const edad = document.getElementById('reg-edad').value;
+    const genero = document.getElementById('reg-genero').value;
+    const pais = document.getElementById('reg-pais').value;
+
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      await updateProfile(user, { displayName: nombre });
+      await setDoc(doc(db, "usuarios", user.uid), { nombre, email, edad, genero, pais, puntos: 0 });
+      alert("¡Cuenta creada con éxito! 🌱");
+      closeModal();
+    } catch (error) { alert("Error: " + error.message); }
+  };
+
+  window.loginUser = async () => {
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      closeModal();
+    } catch (error) { alert("Error: " + error.message); }
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    const userBtn = document.getElementById('user-btn');
+    const loginNav = document.getElementById('login-btn-nav');
+    if (user) {
+      userBtn.innerText = "Perfil";
+      userBtn.onclick = openProfile;
+      loginNav.innerText = "Cerrar Sesión";
+      loginNav.onclick = () => signOut(auth);
+    } else {
+      userBtn.innerText = "Registro";
+      userBtn.onclick = () => openModal('register');
+      loginNav.innerText = "Iniciar Sesión";
+      loginNav.onclick = () => openModal('login');
+    }
   });
+
+  window.openProfile = async () => {
+    const user = auth.currentUser;
+    if(!user) return;
+    
+    // Rellenar datos básicos mientras carga Firestore
+    document.getElementById('prof-nombre-titulo').innerText = user.displayName || "Usuario";
+    document.getElementById('prof-email-sub').innerText = user.email;
+
+    try {
+      const docSnap = await getDoc(doc(db, "usuarios", user.uid));
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        document.getElementById('prof-nombre-titulo').innerText = data.nombre;
+        document.getElementById('prof-edad').innerText = data.edad + " años";
+        document.getElementById('prof-genero').innerText = data.genero === 'F' ? 'Femenino' : (data.genero === 'M' ? 'Masculino' : 'Otro');
+        document.getElementById('prof-pais').innerText = data.pais;
+        document.getElementById('prof-puntos').innerText = data.puntos.toLocaleString();
+      }
+    } catch (error) { console.error("Firestore error:", error); }
+    
+    document.getElementById('modal-profile').classList.add('show');
+  };
+
+  window.closeProfile = () => document.getElementById('modal-profile').classList.remove('show');
+  document.getElementById('btn-signup').onclick = window.saveUser;
+  document.getElementById('btn-login').onclick = window.loginUser;
+  document.getElementById('btn-logout-modal').onclick = () => signOut(auth).then(window.closeProfile);
+</script>
+
+<script>
+    function openModal(mode) { document.getElementById('modal-auth').classList.add('show'); toggleAuth(mode); }
+    window.closeModal = () => document.getElementById('modal-auth').classList.remove('show');
+    window.toggleAuth = (mode) => {
+        const isReg = mode === 'register';
+        document.getElementById('view-register').classList.toggle('hidden', !isReg);
+        document.getElementById('view-login').classList.toggle('hidden', isReg);
+    }
 </script>
 </body>
 </html>

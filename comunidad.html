@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Comunidad - GreenAction4Change</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006b5f",
+                        "secondary": "#006591",
+                        "accent": "#2dd4bf",
+                        "background": "#f7f9fb",
+                        "on-background": "#191c1e"
+                    },
+                    fontFamily: { "display": ["Space Grotesk"], "body-md": ["Lexend"] }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body { @apply font-body-md bg-background text-on-background; scroll-behavior: smooth; }
+        .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.5); }
+        .soft-shadow { box-shadow: 0 10px 30px -10px rgba(0, 107, 95, 0.1); }
+        .modal-active { display: flex !important; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #006b5f; border-radius: 10px; }
+        .hero-overlay { background: linear-gradient(to bottom, rgba(0, 101, 145, 0.85), rgba(0, 107, 95, 0.6)); }
+    </style>
+</head>
+<body>
+
+<header class="sticky top-0 z-50 flex justify-between items-center px-8 py-3 max-w-7xl mx-auto bg-white/80 backdrop-blur-[20px] rounded-full mt-4 border border-white/50 shadow-lg">
+    <div class="flex items-center gap-4 shrink-0">
+        <img src="img/logo.png" alt="logo" class="w-12 h-12 object-contain">
+        <span class="text-xl font-bold bg-gradient-to-r from-teal-500 to-emerald-400 bg-clip-text text-transparent font-display tracking-tight">GreenAction4Change</span>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Inicio</a>
+        <a href="prox.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Mi Árbol</a>
+        <a href="retos.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Retos</a>
+        <a href="prox.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Mapa Verde</a>
+        <a href="ecoaventuras.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">EcoAventuras</a>
+        <a href="comunidad.html" class="text-teal-600 border-b-2 border-teal-500 text-sm font-bold whitespace-nowrap">Comunidad</a>
+        <a href="ranking.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Ranking</a>
+        <a href="recompensas.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Recompensas</a>
+    </nav>
+
+    <div class="flex items-center gap-4 shrink-0">
+        <button id="login-btn-nav" onclick="openModal('login')" class="text-slate-600 hover:text-teal-500 text-sm font-bold transition-colors whitespace-nowrap">Iniciar Sesión</button>
+        <button id="user-btn" onclick="openModal('register')" class="bg-primary text-white px-6 py-2 rounded-full text-sm font-bold shadow-md hover:scale-105 transition-all whitespace-nowrap">Registro</button>
+    </div>
+</header>
+
+<header class="relative overflow-hidden py-24 px-6 min-h-[450px] flex items-center mt-6 mx-4 rounded-[3rem]">
+    <div class="absolute inset-0 z-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&q=80');"></div>
+    <div class="absolute inset-0 z-1 hero-overlay"></div>
+    <div class="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center gap-6">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1 rounded-full text-white font-bold text-[10px] uppercase tracking-widest">
+            <span class="material-symbols-outlined text-xs">public</span> COMUNIDAD GREENACTION
+        </div>
+        <h1 class="text-5xl md:text-7xl font-display font-bold text-white leading-tight">
+            Nuestro <span class="text-accent italic">Muro Verde</span>
+        </h1>
+        <p class="text-white text-lg max-w-2xl font-medium opacity-90">
+            Un espacio para proponer cambios, compartir logros y conectar con otros agentes ambientales.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center mt-4">
+            <button onclick="window.toggleModal('postModal')" class="bg-white text-primary px-10 py-4 rounded-2xl font-bold hover:scale-105 transition shadow-2xl flex items-center gap-2">
+                <span class="material-symbols-outlined">add_circle</span> Proponer Idea
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="forum-feed" class="max-w-4xl mx-auto px-6 py-16 min-h-screen text-left">
+    <div class="flex items-center justify-between mb-12 border-b border-teal-100 pb-8">
+        <h2 class="font-display text-4xl font-bold text-slate-800 tracking-tight">Actividad de la Comunidad</h2>
+    </div>
+    
+    <div id="forumFeed" class="space-y-10">
+        <!-- Posts cargados desde Firebase -->
+    </div>
+</main>
+
+<!-- MODAL PARA PROPONER -->
+<div id="postModal" class="fixed inset-0 bg-secondary/90 backdrop-blur-md z-[100] hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-[2.5rem] p-10 shadow-2xl">
+        <h2 class="font-display text-2xl font-bold text-secondary mb-6 italic text-left">Nueva Propuesta</h2>
+        <div class="space-y-4 text-left">
+            <input id="postTitle" type="text" placeholder="Título de tu propuesta" class="w-full p-4 rounded-2xl border-none bg-teal-50 text-slate-700 font-bold focus:ring-2 focus:ring-primary outline-none">
+            <textarea id="postContent" rows="4" placeholder="¿Cómo podemos mejorar nuestro entorno?" class="w-full p-4 rounded-2xl border-none bg-teal-50 outline-none"></textarea>
+            <div class="flex gap-4 pt-4">
+                <button onclick="window.toggleModal('postModal')" class="flex-1 font-bold text-slate-400">Cancelar</button>
+                <button onclick="window.savePost()" class="flex-1 py-4 bg-primary text-white rounded-2xl font-bold shadow-lg text-center">Publicar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, updateDoc, doc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    // Configuración conectada a tu base de datos
+    const firebaseConfig = {
+        apiKey: "AIzaSyDo458AGcLeGdXryZXNSoNUPdBV3iCC3BU",
+        authDomain: "greenaction4change.firebaseapp.com",
+        projectId: "greenaction4change",
+        storageBucket: "greenaction4change.firebasestorage.app",
+        messagingSenderId: "643347847296",
+        appId: "1:643347847296:web:0ce28f7ff06c5757286e65"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    
+    // IMPORTANTE: Cambiado a "eventos" para coincidir con tu imagen
+    const postsRef = collection(db, "eventos"); 
+
+    let currentUserName = "AgenteVerde";
+
+    onAuthStateChanged(auth, (user) => {
+        if(user) currentUserName = user.displayName || user.email.split('@')[0];
+    });
+
+    window.toggleModal = (id) => document.getElementById(id).classList.toggle('modal-active');
+
+    window.savePost = async () => {
+        const title = document.getElementById('postTitle').value;
+        const content = document.getElementById('postContent').value;
+        if(!title || !content) return;
+        try {
+            await addDoc(postsRef, { 
+                title, 
+                content, 
+                author: currentUserName, 
+                comments: [], 
+                createdAt: new Date() 
+            });
+            window.toggleModal('postModal');
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postContent').value = '';
+        } catch (e) { alert("Error al conectar con la colección 'eventos'. Revisa tus reglas de Firebase."); }
+    };
+
+    window.addComment = async (postId) => {
+        const input = document.getElementById(`reply-to-${postId}`);
+        if(!input.value) return;
+        try {
+            const postRef = doc(db, "eventos", postId);
+            await updateDoc(postRef, { 
+                comments: arrayUnion({ 
+                    text: input.value, 
+                    author: currentUserName, 
+                    time: new Date().toLocaleTimeString() 
+                }) 
+            });
+            input.value = '';
+        } catch (e) { console.error("Error al comentar:", e); }
+    };
+
+    const loadFeed = () => {
+        const q = query(postsRef, orderBy("createdAt", "desc"));
+
+        onSnapshot(q, (snapshot) => {
+            const feed = document.getElementById('forumFeed');
+            feed.innerHTML = '';
+            snapshot.docs.forEach(docSnap => {
+                const p = docSnap.data();
+                const id = docSnap.id;
+                const comments = (p.comments || []).map(c => `
+                    <div class="bg-teal-50/50 p-4 rounded-2xl text-sm mb-3 border border-teal-100/50 text-left">
+                        <p class="font-bold text-secondary mb-1">@${c.author}</p>
+                        <p class="text-slate-600 font-medium">${c.text}</p>
+                    </div>
+                `).join('');
+
+                feed.innerHTML += `
+                    <div class="bg-white rounded-[2.5rem] border border-slate-100 p-10 soft-shadow text-left">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="bg-primary text-white text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest">PROPUESTA</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">@${p.author} • Reciente</span>
+                        </div>
+                        <h4 class="font-display text-3xl font-bold text-slate-800 mb-4 tracking-tight leading-tight">${p.title}</h4>
+                        <p class="text-slate-500 font-medium text-lg leading-relaxed mb-10">${p.content}</p>
+                        
+                        <div class="border-t border-slate-100 pt-8 mt-4">
+                            <h5 class="text-[11px] font-bold text-primary uppercase tracking-widest mb-6 italic text-left">Opiniones</h5>
+                            <div class="max-h-60 overflow-y-auto custom-scrollbar mb-8 pr-2">${comments}</div>
+                            
+                            <div class="flex gap-4 items-center bg-background rounded-3xl px-6 py-3">
+                                <input id="reply-to-${id}" class="flex-1 bg-transparent border-none focus:ring-0 text-sm font-medium placeholder:text-slate-400" placeholder="Escribe tu opinión...">
+                                <button onclick="window.addComment('${id}')" class="w-12 h-12 bg-secondary hover:bg-primary rounded-2xl flex items-center justify-center text-white transition-all shadow-lg">
+                                    <span class="material-symbols-outlined">send</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+    };
+    
+    loadFeed();
+</script>
+
+</body>
+</html>

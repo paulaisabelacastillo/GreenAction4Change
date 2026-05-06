@@ -1,283 +1,303 @@
 <!DOCTYPE html>
-<html lang="es">
+<html class="light" lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EcoAventura: Clasifica y Gana - GreenAction4Change</title>
-  <link rel="stylesheet" href="ecoaventuras.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --green-100:#81C784; 
-      --green-600:#2E7D32;  
-      --green-800:#1B5E20;  
-      --blue-700:#1565C0;   
-      --sand-200:#D7CCC8;   
-      --brown-400:#8D6E63;
-      --white:#FFFFFF;
-      --shadow: 0 10px 30px rgba(0,0,0,.12);
-      --radius: 18px;
-      --maxw: 1100px;
-    }
-    .btn{
-      display:inline-flex; align-items:center; gap:8px; padding:12px 16px; border-radius:14px;
-      font-weight:700; text-decoration:none; border:0; cursor:pointer; transition:transform .06s ease;
-    }
-    .btn.primary{ background:linear-gradient(180deg, var(--green-100), var(--green-600)); color:#fff; box-shadow:var(--shadow); }
-    .btn.primary:hover{transform:translateY(-1px)}
-    footer{ background:linear-gradient(180deg, var(--green-600), var(--green-800)); color:#eafff0; padding:28px 18px; margin-top:34px; }
-    .footer-inner{ max-width:var(--maxw); margin:auto; display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoAventura: Clasifica y Gana - GreenAction4Change</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "primary": "#006b5f", "secondary": "#006591", "primary-container": "#2dd4bf", "background": "#f7f9fb", "on-background": "#191c1e"
+            },
+            "fontFamily": { "display": ["Space Grotesk"], "body-md": ["Lexend"] }
+          }
+        }
+      }
+</script>
+<style>
+      .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.5); }
+      .bg-mesh { background-color: #f7f9fb; background-image: radial-gradient(at 0% 0%, rgba(45, 212, 191, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(63, 216, 110, 0.1) 0px, transparent 50%); }
+      .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+      .modal.show { display: flex; }
 
-    .bins-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 25px; }
-    .bin-button { padding: 10px 8px; border-radius: 8px; font-weight: 700; border: 2px solid transparent; cursor: pointer; transition: all 0.2s;
-      word-break: break-word; white-space: normal; line-height: 1.2; min-height: 50px; }
+      .bins-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 25px; }
+      .bin-button { 
+        padding: 12px 10px; border-radius: 16px; font-weight: 700; border: 2px solid transparent; 
+        cursor: pointer; transition: all 0.2s; color: white; text-align: center; font-size: 0.85rem;
+      }
+      .bin-button:hover:not(:disabled) { transform: translateY(-3px); filter: brightness(1.1); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+      .bin-button[data-category="plástico"] { background: #FFC107; color: #191c1e; }
+      .bin-button[data-category="vidrio"] { background: #4CAF50; }
+      .bin-button[data-category="cartón y papel"] { background: #03A9F4; }
+      .bin-button[data-category="latas"] { background: #9E9E9E; }
+      .bin-button[data-category="electrónicos"] { background: #F44336; }
+      .bin-button[data-category="coprocesables"] { background: #795548; }
+      .bin-button[data-category="tetra pak"] { background: #8BC34A; }
 
-    .game-container { max-width: 800px; margin: 40px auto; padding: 0 18px; }
-    .card { background: var(--white); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,.06); text-align: center; }
-    #feedback.correct { color: var(--green-600); font-weight: 700; margin-top: 15px; }
-    #feedback.wrong { color: #d32f2f; font-weight: 700; margin-top: 15px; }
-    .score-info { margin-bottom: 20px; font-size: 1.1em; color: var(--blue-700); }
-
-    /* === Ajuste del chip del artículo: elimina el espacio inferior === */
-    #item-to-classify{
-      display:inline-flex;               /* evita el hueco por baseline */
-      align-items:center;
-      justify-content:center;
-      margin: 12px auto 14px;
-      padding: 8px 14px;                /* más compacto */
-      font-weight: 700;
-      font-size: clamp(16px, 3vw, 20px);
-      line-height: 1;                   /* <- quita el “espacio feo” debajo del texto */
-      background: #fff7ee;
-      color: #d66a00;
-      border: 1px solid rgba(0,0,0,.06);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      max-width: 520px;
-      width: fit-content;
-      word-break: break-word;
-      white-space: normal;
-      vertical-align: middle;           /* asegura alineación limpia */
-    }
-
-    @media (max-width: 480px){
-      #item-to-classify{ font-size: 16px; padding: 7px 12px; max-width: 90%; }
-      .bin-button{ min-height:44px; font-size: .95rem; }
-    }
-  </style>
+      #item-to-classify {
+        display: flex; align-items: center; justify-content: center;
+        margin: 20px auto; padding: 24px; border-radius: 24px;
+        font-weight: 700; font-size: 1.5rem; text-align: center;
+        background: #fff3e0; color: #e65100; border: 1px solid rgba(230, 81, 0, 0.1);
+        min-height: 100px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+      .feedback-msg { font-weight: 700; padding: 12px; border-radius: 12px; margin-top: 20px; transition: all 0.3s; }
+      .feedback-msg.correct { background: #e8f5e9; color: #2E7D32; border: 1px solid #c8e6c9; }
+      .feedback-msg.wrong { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+</style>
 </head>
-<body>
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="#inicio" class="brand" aria-label="Ir al inicio">
-      <img src="img/logo.png" alt="Logo GreenAction4Change" class="logo">
-      <span class="brand-name">GreenAction4Change</span>
-    </a>
-    <button class="burger" aria-label="Abrir menú" onclick="toggleMenu()">☰</button>
-    <div id="navLinks" class="links">
-      <a href="index.html">Inicio</a>
-      <a href="retos.html" class="active">Retos</a> 
-      <a href="arbol.html">Mi Árbol</a>
-      <a href="futuro.html">GreenMap</a>
-      <a href="ecoaventuras.html">EcoAventuras</a>
-      <a href="ranking.html">Ranking</a>
-      <a href="futuro.html">Comunidad</a>
-    </div>
-  </div>
-</nav>
+<body class="bg-mesh font-body-md text-on-background min-h-screen flex flex-col">
 
-<div class="game-container">
-  <div class="card">
-    <h2>🗑️ Clasifica y Gana ♻️</h2>
-    <p>Selecciona la <strong>categoría de reciclaje</strong> correcta para el objeto que aparece. ¡Tienes 10 objetos para clasificar!</p>
-
-    <div class="score-info">
-      <span>Objeto: <strong id="current-item-index">1</strong> de 10</span>
-      <span>GreenPoints hoy: <strong id="score">0</strong></span> 
+<!-- MODAL PERFIL -->
+<div id="modal-profile" class="modal">
+    <div class="glass-card max-w-lg w-full p-8 rounded-[2rem] shadow-2xl m-4 relative text-center border border-teal-100">
+        <button onclick="closeProfile()" class="absolute top-5 right-5 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">close</span></button>
+        <div class="flex items-center gap-6 text-left mb-8 pb-6 border-b border-slate-100">
+            <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center text-primary border-4 border-white shadow-inner">
+                <span class="material-symbols-outlined text-5xl">person</span>
+            </div>
+            <div>
+                <h2 class="font-display text-3xl font-bold text-slate-800" id="prof-nombre-titulo">Usuario</h2>
+                <p class="text-slate-500" id="prof-email-sub">Cargando...</p>
+                <span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Agente de Cambio</span>
+            </div>
+        </div>
+        <div class="bg-white/50 rounded-2xl p-6 mb-8 border border-slate-100 shadow-sm text-center">
+            <p class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-1">Tus Puntos Acumulados</p>
+            <div class="flex items-center justify-center gap-3">
+                <span class="material-symbols-outlined text-4xl text-amber-500">star</span>
+                <p class="font-display text-5xl font-bold text-primary" id="prof-puntos">0</p>
+                <p class="text-xl font-bold text-teal-700 mt-3">GreenPoints</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 text-left">
+            <div class="p-4 bg-white/40 rounded-xl border border-slate-100"><p class="text-xs font-bold text-slate-400 uppercase">Edad</p><p id="prof-edad" class="font-bold text-slate-700">-</p></div>
+            <div class="p-4 bg-white/40 rounded-xl border border-slate-100"><p class="text-xs font-bold text-slate-400 uppercase">Género</p><p id="prof-genero" class="font-bold text-slate-700">-</p></div>
+            <div class="p-4 bg-white/40 rounded-xl border border-slate-100 col-span-2"><p class="text-xs font-bold text-slate-400 uppercase">País</p><p id="prof-pais" class="font-bold text-slate-700">-</p></div>
+        </div>
+        <button id="btn-logout-modal" class="mt-10 w-full py-3.5 rounded-xl bg-slate-100 text-slate-600 font-bold hover:bg-red-50 hover:text-red-600 transition-colors">Cerrar Sesión</button>
     </div>
-    
-    <div id="item-to-classify">Cargando objeto...</div>
-    <div id="bins-container" class="bins-grid"></div>
-    <div id="feedback"></div>
-  </div>
 </div>
 
-<footer>
-  <div class="wrap footer-inner">
-    <strong>GreenAction4Change</strong>
-    <span>“Cada misión cuenta, cada acción transforma”.</span>
-    <a class="btn primary" href="retos.html">Empieza ahora</a>
-  </div>
-</footer>
+<!-- MODAL AUTH -->
+<div id="modal-auth" class="modal">
+    <div class="glass-card max-md w-full p-8 rounded-3xl shadow-2xl m-4 relative">
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">close</span></button>
+        <div id="view-register">
+            <h2 class="font-display text-2xl font-bold mb-6 text-primary text-center">Crea tu Perfil Eco</h2>
+            <div class="space-y-4">
+                <input type="text" id="reg-nombre" placeholder="Nombre completo" class="w-full rounded-xl border-slate-200 focus:ring-primary">
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="number" id="reg-edad" placeholder="Edad" class="rounded-xl border-slate-200">
+                    <select id="reg-genero" class="rounded-xl border-slate-200">
+                        <option value="">Género</option><option value="F">Femenino</option><option value="M">Masculino</option><option value="O">Otro</option>
+                    </select>
+                </div>
+                <input type="email" id="reg-email" placeholder="Correo Electrónico" class="w-full rounded-xl border-slate-200">
+                <input type="password" id="reg-password" placeholder="Contraseña" class="w-full rounded-xl border-slate-200">
+                <select id="reg-pais" class="w-full rounded-xl border-slate-200 focus:ring-primary">
+                    <option value="" disabled selected>Selecciona tu país</option><option value="Panamá">Panamá</option><option value="Argentina">Argentina</option><option value="México">México</option><option value="Otro">Otro</option>
+                </select>
+                <button id="btn-signup" class="w-full bg-primary text-white py-3 rounded-xl font-bold hover:scale-[1.02] transition-transform">Registrarme 🌱</button>
+                <p class="text-center text-sm text-slate-500 mt-4">¿Ya tienes cuenta? <button onclick="toggleAuth('login')" class="text-secondary font-bold">Inicia sesión</button></p>
+            </div>
+        </div>
+        <div id="view-login" class="hidden">
+            <h2 class="font-display text-2xl font-bold mb-6 text-secondary text-center">Bienvenido de nuevo</h2>
+            <div class="space-y-4">
+                <input type="email" id="login-email" placeholder="Correo Electrónico" class="w-full rounded-xl border-slate-200">
+                <input type="password" id="login-password" placeholder="Contraseña" class="w-full rounded-xl border-slate-200">
+                <button id="btn-login" class="w-full bg-secondary text-white py-3 rounded-xl font-bold">Entrar 🚀</button>
+                <p class="text-center text-sm text-slate-500 mt-4">¿No tienes cuenta? <button onclick="toggleAuth('register')" class="text-primary font-bold">Regístrate</button></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<header class="sticky top-0 z-50 flex justify-between items-center px-8 py-3 max-w-7xl mx-auto bg-white/80 backdrop-blur-[20px] rounded-full mt-4 border border-white/50 shadow-lg">
+    <div class="flex items-center gap-4 shrink-0">
+        <img src="img/logo.png" alt="logo" class="w-12 h-12 object-contain">
+        <span class="text-xl font-bold bg-gradient-to-r from-teal-500 to-emerald-400 bg-clip-text text-transparent font-display tracking-tight">GreenAction4Change</span>
+    </div>
+    <nav class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Inicio</a>
+        <a href="prox.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Mi Árbol</a>
+        <a href="retos.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Retos</a>
+        <a href="prox.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Mapa Verde</a>
+        <a href="ecoaventuras.html" class="text-teal-600 border-b-2 border-teal-500 text-sm font-bold whitespace-nowrap">EcoAventuras</a>
+        <a href="comunidad.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Comunidad</a>
+        <a href="ranking.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Ranking</a>
+        <a href="recompensas.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Recompensas</a>
+    </nav>
+    <div class="flex items-center gap-4 shrink-0">
+        <button id="login-btn-nav" onclick="openModal('login')" class="text-slate-600 hover:text-teal-500 text-sm font-bold transition-colors whitespace-nowrap">Iniciar Sesión</button>
+        <button id="user-btn" onclick="openModal('register')" class="bg-primary text-white px-6 py-2 rounded-full text-sm font-bold shadow-md hover:scale-105 transition-all whitespace-nowrap">Registro</button>
+    </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-6 py-12 flex-grow w-full">
+    <div class="glass-card p-10 rounded-[3rem] shadow-2xl border-white/50 relative overflow-hidden">
+        <div class="text-center relative z-10">
+            <h2 class="font-display text-4xl font-bold text-primary mb-2">🗑️ Clasifica y Gana ♻️</h2>
+            <p class="text-slate-600 mb-8">Selecciona la categoría correcta para el objeto. ¡Gana GreenPoints!</p>
+            <div class="flex justify-between items-center bg-white/50 p-4 rounded-2xl border border-slate-100 mb-6 text-sm font-bold">
+                <div class="text-secondary">PROGRESO: <span id="current-item-index">1</span> / 10</div>
+                <div class="text-primary">PUNTOS: <span id="score">0</span> GP</div>
+            </div>
+            <div id="item-to-classify" class="animate-pulse">Cargando...</div>
+            <div id="bins-container" class="bins-grid"></div>
+            <div id="feedback" class="feedback-msg hidden"></div>
+        </div>
+    </div>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+  import { getFirestore, doc, setDoc, getDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDo458AGcLeGdXryZXNSoNUPdBV3iCC3BU",
+    authDomain: "greenaction4change.firebaseapp.com",
+    projectId: "greenaction4change",
+    storageBucket: "greenaction4change.firebasestorage.app",
+    messagingSenderId: "643347847296",
+    appId: "1:643347847296:web:0ce28f7ff06c5757286e65",
+    measurementId: "G-M2TZ349G6M"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  onAuthStateChanged(auth, (user) => {
+    const userBtn = document.getElementById('user-btn');
+    const loginNav = document.getElementById('login-btn-nav');
+    if (user) {
+      userBtn.innerText = "Perfil"; userBtn.onclick = openProfile;
+      loginNav.innerText = "Cerrar Sesión"; loginNav.onclick = () => signOut(auth);
+    } else {
+      userBtn.innerText = "Registro"; userBtn.onclick = () => openModal('register');
+      loginNav.innerText = "Iniciar Sesión"; loginNav.onclick = () => openModal('login');
+    }
+  });
+
+  window.saveUser = async () => {
+    const nom = document.getElementById('reg-nombre').value;
+    try {
+      const res = await createUserWithEmailAndPassword(auth, document.getElementById('reg-email').value, document.getElementById('reg-password').value);
+      await updateProfile(res.user, { displayName: nom });
+      // Se inicializa 'puntos' como número para compatibilidad con Captura de pantalla 2026-05-05 a la(s) 11.04.35 p. m..jpg
+      await setDoc(doc(db, "usuarios", res.user.uid), { 
+        nombre: nom, 
+        email: res.user.email, 
+        puntos: 0, 
+        edad: document.getElementById('reg-edad').value, 
+        genero: document.getElementById('reg-genero').value, 
+        pais: document.getElementById('reg-pais').value 
+      });
+      location.reload();
+    } catch (e) { alert(e.message); }
+  };
+
+  window.loginUser = async () => {
+    try { await signInWithEmailAndPassword(auth, document.getElementById('login-email').value, document.getElementById('login-password').value); location.reload(); } catch (e) { alert(e.message); }
+  };
+
+  window.openProfile = async () => {
+    const user = auth.currentUser; if(!user) return;
+    document.getElementById('prof-nombre-titulo').innerText = user.displayName || "Usuario";
+    document.getElementById('prof-email-sub').innerText = user.email;
+    try {
+      const snap = await getDoc(doc(db, "usuarios", user.uid));
+      if (snap.exists()) {
+        const data = snap.data();
+        document.getElementById('prof-edad').innerText = data.edad + " años";
+        document.getElementById('prof-genero').innerText = data.genero === 'F' ? 'Femenino' : (data.genero === 'M' ? 'Masculino' : 'Otro');
+        document.getElementById('prof-pais').innerText = data.pais;
+        document.getElementById('prof-puntos').innerText = (data.puntos || 0).toLocaleString();
+      }
+    } catch (e) { console.error(e); }
+    document.getElementById('modal-profile').classList.add('show');
+  };
+
+  // Función para guardar puntos en la colección mostrada en Captura de pantalla 2026-05-05 a la(s) 11.04.35 p. m..jpg
+  window.updateUserPointsInDB = async (pointsEarned) => {
+    const user = auth.currentUser;
+    if (user) {
+      try {
+        const userRef = doc(db, "usuarios", user.uid);
+        await updateDoc(userRef, {
+          puntos: increment(pointsEarned) 
+        });
+        console.log("Puntos actualizados exitosamente");
+      } catch (error) {
+        console.error("Error al guardar puntos:", error);
+      }
+    }
+  };
+
+  window.closeProfile = () => document.getElementById('modal-profile').classList.remove('show');
+  window.closeModal = () => document.getElementById('modal-auth').classList.remove('show');
+  document.getElementById('btn-signup').onclick = window.saveUser;
+  document.getElementById('btn-login').onclick = window.loginUser;
+  document.getElementById('btn-logout-modal').onclick = () => signOut(auth).then(window.closeProfile);
+</script>
 
 <script>
-  function toggleMenu(){ document.getElementById('navLinks')?.classList.toggle('open'); }
-
-  // --- CONFIG ---
-  const CATEGORIES = ["coprocesables","electrónicos","latas","plástico","vidrio","tetra pak","cartón y papel"];
-  const ITEMS_TO_CLASSIFY = [
-    { item: "Botella de PET (refresco)", category: "plástico" },
-    { item: "Envase de leche (cartón laminado)", category: "tetra pak" },
-    { item: "Lata de atún", category: "latas" },
-    { item: "Pila alcalina usada", category: "electrónicos" },
-    { item: "Revista vieja", category: "cartón y papel" },
-    { item: "Vaso roto", category: "vidrio" },
-    { item: "Ceniza y polvo (residuos no reciclables)", category: "coprocesables" },
-    { item: "Tubo de pasta dental", category: "plástico" },
-    { item: "Caja de pizza (manchada de grasa)", category: "coprocesables" }, 
-    { item: "Computadora vieja o teclado dañado", category: "electrónicos" },
-    { item: "Frasco de perfume", category: "vidrio" },
-    { item: "Periódico", category: "cartón y papel" },
-    { item: "Recortes de aluminio", category: "latas" }
-  ];
-  const TOTAL_ITEMS = 10;
-  const POINTS_PER_CORRECT = 50;
-  const DAILY_MAX = TOTAL_ITEMS * POINTS_PER_CORRECT; // 500
-  const GAME_SOURCE = 'ClasificaYGana';
-
-  // --- STATE ---
-  let gameItems = [];
-  let currentItemIndex = 0;
-  let sessionScore = 0; // puntos ganados HOY en esta sesión
-  const itemDisplay = document.getElementById('item-to-classify');
-  const feedbackEl = document.getElementById('feedback');
-  const scoreEl = document.getElementById('score');
-  const indexEl = document.getElementById('current-item-index');
-  const binsContainer = document.getElementById('bins-container');
-
-  // --- UTILS LOCALSTORAGE ---
-  const todayKey = () => new Date().toDateString();
-  const earnedKey = () => `gpEarned_${GAME_SOURCE}_${todayKey()}`;
-  const seedsKey  = () => `seedsEarned_${GAME_SOURCE}_${todayKey()}`;
-
-  function ensureKeys() {
-    if (localStorage.getItem("ecoPoints") === null)   localStorage.setItem("ecoPoints","0");
-    if (localStorage.getItem("greenPoints") === null) localStorage.setItem("greenPoints","0");
-    if (localStorage.getItem("ecoSeeds") === null)    localStorage.setItem("ecoSeeds","0");
-    if (localStorage.getItem(earnedKey()) === null)   localStorage.setItem(earnedKey(),"0");
-    if (localStorage.getItem(seedsKey()) === null)    localStorage.setItem(seedsKey(),"0");
-  }
-  function getNum(key){ const v = parseInt(localStorage.getItem(key)||"0",10); return Number.isNaN(v)?0:v; }
-  function setNum(key,val){ localStorage.setItem(key, String(val)); }
-  function canStillEarnToday(){ return getNum(earnedKey()) < DAILY_MAX; }
-
-  // --- GAME FLOW ---
-  function generateBins() {
-    binsContainer.innerHTML = CATEGORIES.map(category => `
-      <button class="bin-button" data-category="${category}" onclick="checkClassification('${category}')">
-        ${category.toUpperCase()}
-      </button>
-    `).join('');
-  }
-
-  function startGame() {
-    ensureKeys();
-    if (!canStillEarnToday()) { endGame(true); return; }
-    gameItems = ITEMS_TO_CLASSIFY.sort(() => 0.5 - Math.random()).slice(0, TOTAL_ITEMS);
-    currentItemIndex = 0;
-    sessionScore = 0;
-    scoreEl.textContent = sessionScore; 
-    indexEl.textContent = 1;
-    feedbackEl.textContent = "¡Comencemos a clasificar!";
-    feedbackEl.className = '';
-    binsContainer.style.display = 'grid';
-    generateBins();
-    loadNextItem();
-  }
-
-  function loadNextItem() {
-    if (currentItemIndex >= TOTAL_ITEMS) { endGame(false); return; }
-    const itemData = gameItems[currentItemIndex];
-    itemDisplay.textContent = itemData.item;
-    indexEl.textContent = currentItemIndex + 1;
-  }
-
-  // guarda puntos y semillas por acierto (incremental, con tope diario)
-  function awardOnCorrect() {
-    const earnedSoFar = getNum(earnedKey());
-    const remaining = Math.max(0, DAILY_MAX - earnedSoFar);
-    if (remaining <= 0) return 0;
-
-    const addPts = Math.min(POINTS_PER_CORRECT, remaining);
-    setNum("greenPoints", getNum("greenPoints") + addPts);
-
-    const newEarned = earnedSoFar + addPts;
-    setNum(earnedKey(), newEarned);
-
-    const seedsSoFar  = getNum(seedsKey());
-    const seedsShould = Math.floor(newEarned / 100);
-    const addSeeds    = Math.max(0, seedsShould - seedsSoFar);
-    if (addSeeds > 0) {
-      setNum(seedsKey(), seedsShould);
-      setNum("ecoSeeds", getNum("ecoSeeds") + addSeeds);
-    }
-    return addPts;
-  }
-
-  function checkClassification(selectedCategory) {
-    if (currentItemIndex >= TOTAL_ITEMS) return;
-
-    const itemData = gameItems[currentItemIndex];
-    const correctCategory = itemData.category;
-
-    if (!canStillEarnToday()) {
-      feedbackEl.textContent = "✅ ¡Tope diario alcanzado! Vuelve mañana para ganar más puntos.";
-      feedbackEl.className = 'correct';
-      endGame(true);
-      return;
+    function openModal(mode) { document.getElementById('modal-auth').classList.add('show'); toggleAuth(mode); }
+    window.toggleAuth = (mode) => {
+        const isReg = mode === 'register';
+        document.getElementById('view-register').classList.toggle('hidden', !isReg);
+        document.getElementById('view-login').classList.toggle('hidden', isReg);
     }
 
-    if (selectedCategory === correctCategory) {
-      const added = awardOnCorrect();
-      sessionScore += added;
-      scoreEl.textContent = sessionScore;
-      feedbackEl.textContent = `✅ ¡Correcto! (+${added} pts).`;
-      feedbackEl.className = 'correct';
-    } else {
-      feedbackEl.textContent = `❌ Incorrecto. Era ${correctCategory.toUpperCase()}.`;
-      feedbackEl.className = 'wrong';
+    const ITEMS = [
+        { item: "Botella PET", cat: "plástico" }, { item: "Envase de leche", cat: "tetra pak" },
+        { item: "Lata de atún", cat: "latas" }, { item: "Pila usada", cat: "electrónicos" },
+        { item: "Revista vieja", cat: "cartón y papel" }, { item: "Vaso roto", cat: "vidrio" },
+        { item: "Ceniza", cat: "coprocesables" }, { item: "Pasta dental", cat: "plástico" },
+        { item: "Caja pizza", cat: "coprocesables" }, { item: "Teclado", cat: "electrónicos" }
+    ];
+    let idx = 0; let score = 0;
+
+    function startGame() {
+        const categories = ["coprocesables", "electrónicos", "latas", "plástico", "vidrio", "tetra pak", "cartón y papel"];
+        document.getElementById('bins-container').innerHTML = categories.map(c => `<button class="bin-button" data-category="${c}" onclick="check('${c}')">${c.toUpperCase()}</button>`).join('');
+        load();
     }
-
-    document.querySelectorAll('.bin-button').forEach(btn => btn.disabled = true);
-    setTimeout(() => {
-      currentItemIndex++;
-      document.querySelectorAll('.bin-button').forEach(btn => btn.disabled = false);
-      loadNextItem();
-    }, 900);
-  }
-
-  function endGame(alreadyMaxed) {
-    binsContainer.style.display = 'none';
-    itemDisplay.innerHTML = "¡Juego Terminado!";
-
-    const earnedToday = getNum(earnedKey());
-    const totalGreen  = getNum("greenPoints");
-    const totalGlobal = getNum("ecoPoints") + totalGreen;
-
-    if (alreadyMaxed) {
-      feedbackEl.innerHTML = `✅ Tope diario alcanzado para EcoAventuras.<br>
-        GreenPoints acumulados hoy: <strong>${earnedToday}</strong> / ${DAILY_MAX}.<br>
-        Total GreenPoints: <strong>${totalGreen}</strong><br>
-        🔢 Total Global (EcoPoints + GreenPoints): <strong>${totalGlobal}</strong>`;
-    } else {
-      feedbackEl.innerHTML = `🎉 <strong>Puntuación ganada en esta sesión: ${sessionScore}</strong><br>
-        Progreso de hoy: <strong>${earnedToday}</strong> / ${DAILY_MAX} GreenPoints<br>
-        Total GreenPoints: <strong>${totalGreen}</strong><br>
-        🔢 Total Global (EcoPoints + GreenPoints): <strong>${totalGlobal}</strong>`;
+    function load() {
+        if (idx >= 10) { endGame(); return; }
+        document.getElementById('item-to-classify').textContent = ITEMS[idx].item;
+        document.getElementById('current-item-index').textContent = idx + 1;
     }
-    feedbackEl.className = 'correct';
+    window.check = (cat) => {
+        const fb = document.getElementById('feedback'); fb.classList.remove('hidden');
+        if (cat === ITEMS[idx].cat) {
+            score += 50; document.getElementById('score').textContent = score;
+            fb.textContent = "✅ ¡Correcto!"; fb.className = 'feedback-msg correct';
+        } else { fb.textContent = "❌ Incorrecto"; fb.className = 'feedback-msg wrong'; }
+        setTimeout(() => { idx++; fb.classList.add('hidden'); load(); }, 1000);
+    }
+    
+    async function endGame() {
+        document.getElementById('bins-container').classList.add('hidden');
+        document.getElementById('item-to-classify').textContent = "¡EcoAventura Completada!";
+        document.getElementById('feedback').classList.remove('hidden');
 
-    binsContainer.innerHTML = `
-      <button class="btn primary" style="display:block; margin: 20px auto 10px;" onclick="startGame()">JUGAR DE NUEVO</button>
-      <a class="btn primary" style="display:inline-flex; margin: 0 auto;" href="ranking.html">Ver mi Ranking</a>
-    `;
-    binsContainer.style.display = 'block';
-  }
+        if (window.updateUserPointsInDB) {
+            await window.updateUserPointsInDB(score);
+        }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    ensureKeys();
-    startGame();
-  });
+        document.getElementById('feedback').innerHTML = `🎉 Ganaste ${score} GP.<br>¡Tus puntos han sido guardados!<br><button onclick="location.reload()" class="bg-primary text-white px-8 py-2 rounded-full mt-4 font-bold">JUGAR DE NUEVO</button>`;
+    }
+    document.addEventListener('DOMContentLoaded', startGame);
 </script>
 </body>
 </html>

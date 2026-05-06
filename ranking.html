@@ -1,325 +1,107 @@
 <!DOCTYPE html>
-<html lang="es">
+<html class="light" lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ranking Global - GreenAction4Change</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css"> 
-
-  <style>
-    :root{
-      --green-100:#81C784;
-      --green-600:#2E7D32;
-      --green-800:#1B5E20;
-      --blue-400:#0288D1;
-      --blue-700:#1565C0;
-      --blue-200:#81D4FA;
-      --brown-400:#8D6E63;
-      --sand-200:#D7CCC8;
-      --white:#FFFFFF;
-      --ink:#0E1B1B;
-
-      --ring: 0 0 0 3px rgba(2,136,209,.18);
-      --shadow: 0 10px 30px rgba(0,0,0,.12);
-      --radius: 18px;
-      --maxw: 1100px;
-    }
-    .card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(0,0,0,.06);
-    }
-    .section-title { 
-      font-size: clamp(22px, 4vw, 32px); 
-      margin: 0 0 18px; 
-      color: var(--blue-700); 
-    }
-    .wrap { max-width: var(--maxw); margin: auto; padding: 0 18px; }
-    .hero { padding: 40px 18px; }
-    .hero.alt { 
-      background: radial-gradient(1200px 400px at 70% -20%, rgba(2,136,209,.14), transparent 70%),
-                  radial-gradient(800px 300px at 20% -10%, rgba(46,125,50,.15), transparent 60%);
-    }
-    .h-title { font-size:clamp(28px, 5vw, 44px); margin:6px 0 10px; font-weight:800; }
-    .h-slogan { font-size:clamp(16px, 2.5vw, 20px); }
-    .btn.primary{
-      background:linear-gradient(180deg, var(--green-100), var(--green-600)); 
-      color:#fff; box-shadow:var(--shadow);
-      display:inline-flex; align-items:center; gap:8px; padding:12px 16px; border-radius:14px;
-      font-weight:700; text-decoration:none; border:0; cursor:pointer;
-      transition:transform .06s ease;
-    }
-    .btn.primary:hover{transform:translateY(-1px)}
-    .btn.white{
-      background:#fff; color:var(--green-800); font-weight:700; border:1px solid rgba(0,0,0,.06);
-      padding:12px 16px; border-radius:14px; text-decoration:none; display:inline-block;
-    }
-    .btn.white:hover{transform:translateY(-1px)}
-    .muted { color: #355353; opacity: .86; }
-
-    .nav{
-      position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(8px);
-      background:linear-gradient(90deg, var(--blue-700), var(--blue-400));
-      color:#fff; box-shadow:var(--shadow);
-    }
-    .nav-inner{max-width:var(--maxw); margin:auto; display:flex; align-items:center; gap:16px; padding:12px 18px;}
-    .brand{display:flex; align-items:center; gap:10px; font-weight:700; color:#fff; text-decoration:none}
-    .logo{width:34px; height:34px; border-radius:50%; object-fit:cover; display:block}
-    .links{margin-left:auto; display:flex; gap:10px; flex-wrap:wrap;}
-    .links a{color:#fff; text-decoration:none; font-weight:600; padding:10px 12px; border-radius:12px; opacity:.95;}
-    .links a.active{background:rgba(255,255,255,.22);}
-    .burger{display:none;}
-    footer{background:linear-gradient(180deg, var(--green-600), var(--green-800)); color:#eafff0; padding:28px 18px;}
-    .footer-inner{max-width:var(--maxw); margin:auto; display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap}
-
-    .profile-card {
-      text-align: center;
-      margin-bottom: 40px;
-      background: linear-gradient(180deg,#f6fbf7,#eef8f2);
-      border: 1px solid rgba(2,136,209,.15);
-    }
-    .profile-card h3 { color: var(--green-800); margin-bottom: 15px; }
-    #ecoPointsDisplay { 
-      font-size: 3rem;
-      font-weight: 800;
-      color: var(--blue-700) !important;
-      display: block;
-    }
-    #pointsDetail {
-      font-size: 0.85rem;
-      color: var(--brown-400);
-      margin-top: 5px;
-      margin-bottom: 10px;
-      display: block;
-    }
-    .rank-label { font-weight: 700; color: var(--brown-400); }
-    .input-name {
-      max-width: 300px;
-      margin: 0 auto;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(0,0,0,.15);
-    }
-    .table-container { overflow-x: auto; }
-    .table { width: 100%; border-collapse: collapse; text-align: left; }
-    .table th, .table td { padding: 14px 16px; border-bottom: 1px solid #eee; }
-    .table th { background: var(--blue-700); color: var(--white); font-weight: 700; }
-    .table tr:last-child td { border-bottom: none; }
-    .table tr.is-user {
-      background: var(--blue-200);
-      font-weight: 700;
-      box-shadow: 0 0 0 3px rgba(2,136,209,.4);
-    }
-  </style>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Ranking - GreenAction4Change</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006b5f", "secondary": "#006591", "accent": "#2dd4bf", "background": "#f7f9fb"
+                    },
+                    fontFamily: { "display": ["Space Grotesk"], "body-md": ["Lexend"] }
+                },
+            },
+        }
+    </script>
 </head>
-<body>
+<body class="bg-background font-body-md min-h-screen flex flex-col">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="brand" aria-label="Ir al inicio">
-      <img src="img/logo.png" alt="Logo GreenAction4Change" class="logo">
-      <span class="brand-name">GreenAction4Change</span>
-    </a>
-
-    <button class="burger" aria-label="Abrir menú" onclick="toggleMenu()">☰</button>
-    <div id="navLinks" class="links">
-      <a href="index.html">Inicio</a>
-      <a href="retos.html" class="active">Retos</a> 
-      <a href="arbol.html">Mi Árbol</a>
-      <a href="futuro.html">GreenMap</a>
-      <a href="ecoaventuras.html">EcoAventuras</a>
-      <a href="ranking.html">Ranking</a>
-      <a href="futuro.html">Comunidad</a>
+<!-- NAVBAR -->
+<header class="sticky top-0 z-50 flex justify-between items-center px-8 py-3 max-w-7xl mx-auto bg-white/80 backdrop-blur-[20px] rounded-full mt-4 border border-white/50 shadow-lg w-[95%]">
+    <div class="flex items-center gap-4">
+        <img src="img/logo.png" alt="logo" class="w-12 h-12 object-contain">
+        <span class="text-xl font-bold bg-gradient-to-r from-teal-500 to-emerald-400 bg-clip-text text-transparent font-display tracking-tight">GreenAction4Change</span>
     </div>
-  </div>
-</nav>
-
-<header class="hero alt" style="padding-top: 30px; padding-bottom: 30px;">
-  <div class="wrap" style="text-align:center;">
-    <h1 class="h-title" style="color:var(--green-800); margin-top:0;">🏆 Ranking Global</h1>
-    <p class="h-slogan" style="color:var(--blue-700);">Mira dónde se encuentra tu impacto ambiental.</p>
-  </div>
+    <nav class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="text-slate-600 hover:text-primary transition-colors text-sm font-bold">Inicio</a>
+        <a href="ranking.html" class="text-primary border-b-2 border-primary text-sm font-bold">Ranking</a>
+    </nav>
 </header>
 
-<section id="ranking-section">
-  <div class="wrap">
+<main class="max-w-4xl mx-auto px-6 py-12 w-full flex-grow">
+    <h1 class="font-display text-4xl font-bold text-center text-slate-800 mb-12">Tabla de Clasificación</h1>
+
+    <div class="bg-white rounded-[2.5rem] shadow-xl overflow-hidden border border-slate-100">
+        <div class="bg-primary/5 px-8 py-4 border-b border-primary/10 grid grid-cols-12 text-[10px] font-black uppercase tracking-widest text-primary">
+            <div class="col-span-2">Pos</div>
+            <div class="col-span-7">Agente de Cambio</div>
+            <div class="col-span-3 text-right">GreenPoints</div>
+        </div>
+        <div id="ranking-list" class="divide-y divide-slate-50">
+            <div class="p-10 text-center text-slate-400">Cargando agentes...</div>
+        </div>
+    </div>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+  import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDo458AGcLeGdXryZXNSoNUPdBV3iCC3BU",
+    authDomain: "greenaction4change.firebaseapp.com",
+    projectId: "greenaction4change",
+    storageBucket: "greenaction4change.firebasestorage.app",
+    messagingSenderId: "643347847296",
+    appId: "1:643347847296:web:0ce28f7ff06c5757286e65"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const usersRef = collection(db, "usuarios");
+
+  // Consulta simple: si falla el orden, quitar el orderBy temporalmente para probar
+  const q = query(usersRef, orderBy("puntos", "desc"));
+
+  onSnapshot(q, (snapshot) => {
+    const listElement = document.getElementById('ranking-list');
     
-    <div class="card profile-card">
-      <h3 class="section-title">Mi Progreso Eco</h3>
-      <div style="margin-bottom: 15px;">
-        <span id="ecoPointsDisplay">0</span>
-        Total (EcoPoints + GreenPoints)
-        <span id="pointsDetail"></span>
-      </div>
-      <p class="rank-label">Rango actual: <strong id="ecoRank">Principiante</strong></p>
-      
-      <div style="margin-top: 20px;">
-        <label for="username" class="muted small" style="display:block; margin-bottom: 8px;">Personaliza tu nombre en la tabla:</label>
-        <input type="text" class="input-name" id="username" placeholder="Tu Nombre">
-        <button class="btn primary" onclick="saveName()" style="margin-left: 10px; padding: 10px 14px;">Guardar</button>
-      </div>
-    </div>
-
-    <h2 class="section-title" style="margin-top: 50px;">Tabla de Líderes</h2>
-    <p class="muted">Los usuarios con más puntos por acciones ecológicas.</p>
-
-    <div class="card table-container" style="padding:0; margin-top: 18px;">
-      <table class="table" aria-label="Tabla de posiciones">
-        <thead>
-          <tr><th>#</th><th>Usuario</th><th>Puntos</th><th>Rango</th></tr>
-        </thead>
-        <tbody id="leaderboardBody"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap footer-inner">
-    <strong>GreenAction4Change</strong>
-    <span>“Cada misión cuenta, cada acción transforma”.</span>
-    <a class="btn white" href="retos.html">Empieza ahora</a>
-  </div>
-</footer>
-
-<script>
-  function toggleMenu(){}
-
-  // ---------- Inicialización segura ----------
-  function checkLocalStorageInitialization() {
-    if (localStorage.getItem("ecoPoints") === null)   localStorage.setItem("ecoPoints", "0");
-    if (localStorage.getItem("greenPoints") === null) localStorage.setItem("greenPoints", "0");
-    if (localStorage.getItem("ecoSeeds") === null)    localStorage.setItem("ecoSeeds", "0");
-    try {
-      localStorage.setItem("testKey", "testValue");
-      if (localStorage.getItem("testKey") !== "testValue") {
-        console.error("LocalStorage no funcional o bloqueado.");
-      }
-      localStorage.removeItem("testKey");
-    } catch (e) {
-      console.error("Error al acceder a localStorage. Los puntos no se guardarán.");
-    }
-  }
-
-  // ---------- Lectura robusta de llaves ----------
-  function getNumericValue(key) {
-    const variants = [
-      key,
-      key.toLowerCase(),
-      key.toUpperCase(),
-      key[0].toLowerCase() + key.slice(1),
-      key[0].toUpperCase() + key.slice(1)
-    ];
-    for (const k of variants) {
-      const v = localStorage.getItem(k);
-      if (v !== null && v !== undefined) {
-        const n = parseInt(v, 10);
-        if (!Number.isNaN(n)) return n;
-      }
-    }
-    return 0;
-  }
-
-  // ---------- Total = EcoPoints + GreenPoints ----------
-  function getTotalPoints() {
-    const ecoPoints   = getNumericValue("ecoPoints");
-    const greenPoints = getNumericValue("greenPoints");
-    const totalPoints = ecoPoints + greenPoints;
-    console.log(`[DEPURACIÓN] Suma total: ${ecoPoints} (EcoPoints) + ${greenPoints} (GreenPoints) = ${totalPoints}`);
-    return { total: totalPoints, eco: ecoPoints, green: greenPoints };
-  }
-
-  function getRank(points) {
-    if (points >= 3000) return "🔥 Diamante";
-    if (points >= 2000) return "🥇 Oro";
-    if (points >= 1000) return "🥈 Plata";
-    if (points >= 500)  return "🥉 Bronce";
-    return "🌱 Principiante";
-  }
-
-  function saveName() {
-    const input = document.getElementById("username");
-    const name = (input?.value || "").trim();
-    if (!name) return alert("Escribe un nombre válido");
-    localStorage.setItem("ecoUsername", name);
-    renderLeaderboard();
-  }
-
-  function initializeProfileData() {
-    const pointsData = getTotalPoints();
-    const total      = pointsData.total;
-    const rank       = getRank(total);
-    const name       = localStorage.getItem("ecoUsername") || "";
-
-    const pointsEl = document.getElementById("ecoPointsDisplay");
-    if (pointsEl) pointsEl.innerText = total; // ← Muestra TOTAL
-
-    const detailEl = document.getElementById("pointsDetail");
-    if (detailEl) {
-      detailEl.innerHTML = `EcoPoints: <strong>${pointsData.eco}</strong> | GreenPoints: <strong>${pointsData.green}</strong>`;
+    if (snapshot.empty) {
+        listElement.innerHTML = '<div class="p-10 text-center text-slate-400">No hay agentes registrados aún.</div>';
+        return;
     }
 
-    const rankEl = document.getElementById("ecoRank");
-    if (rankEl) rankEl.innerText = rank;
+    listElement.innerHTML = '';
+    snapshot.docs.forEach((docSnap, index) => {
+        const user = docSnap.data();
+        const nombre = user.nombre || "Usuario Anónimo";
+        const puntos = user.puntos !== undefined ? user.puntos : 0; // Si no hay puntos, pone 0
 
-    const userEl = document.getElementById("username");
-    if (userEl) userEl.value = name;
-  }
-
-  function renderLeaderboard() {
-    const pointsData = getTotalPoints();
-    const points = pointsData.total; // ← TOTAL para el usuario
-    const name   = localStorage.getItem("ecoUsername") || "Tú 💚";
-
-    const fakeLeaders = [
-      { name: "EcoWarrior87", pts: 3240, isUser: false },
-      { name: "PlanetaVerde", pts: 2980, isUser: false },
-      { name: "SantiEco",     pts: 2410, isUser: false },
-      { name: "GreenGamer",   pts: 1550, isUser: false },
-      { name: "LeoCoder",     pts: 900,  isUser: false },
-      { name, pts: points, isUser: true }
-    ];
-
-    const unique = fakeLeaders.filter((item, idx, self) => {
-      if (!item.isUser) return item.name !== name;
-      return idx === self.findIndex(t => t.isUser);
+        listElement.innerHTML += `
+            <div class="px-8 py-5 grid grid-cols-12 items-center hover:bg-slate-50 transition-colors">
+                <div class="col-span-2 font-display font-bold text-slate-400">#${index + 1}</div>
+                <div class="col-span-7 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center text-primary font-bold">
+                        ${nombre.charAt(0).toUpperCase()}
+                    </div>
+                    <span class="font-bold text-slate-700">${nombre}</span>
+                </div>
+                <div class="col-span-3 text-right font-black text-primary">
+                    ${puntos.toLocaleString()} <span class="text-[9px] text-slate-400">GP</span>
+                </div>
+            </div>
+        `;
     });
-
-    unique.sort((a,b) => b.pts - a.pts);
-
-    const tbody = document.getElementById("leaderboardBody");
-    if (!tbody) return;
-    tbody.innerHTML = "";
-
-    unique.forEach((user, i) => {
-      const rowClass = user.isUser ? 'is-user' : '';
-      const rankBadge = getRank(user.pts);
-      tbody.innerHTML += `<tr class="${rowClass}">
-        <td>${i + 1}</td>
-        <td>${user.name}</td>
-        <td>${user.pts}</td>
-        <td>${rankBadge}</td>
-      </tr>`;
-    });
-  }
-
-  // Auto-actualiza si otra pestaña modifica puntos
-  window.addEventListener('storage', (e) => {
-    if (["ecoPoints","greenPoints","ecoUsername"].includes(e.key)) {
-      initializeProfileData();
-      renderLeaderboard();
-    }
-  });
-
-  document.addEventListener('DOMContentLoaded', () => {
-    console.log("--- Iniciando proceso de carga de Ranking ---");
-    checkLocalStorageInitialization();
-    initializeProfileData();
-    renderLeaderboard();
-    console.log("--- Proceso de carga de Ranking finalizado ---");
+  }, (error) => {
+      console.error("Error en el ranking:", error);
+      document.getElementById('ranking-list').innerHTML = '<div class="p-10 text-center text-red-400">Error al cargar datos. Revisa las reglas de Firestore.</div>';
   });
 </script>
 </body>

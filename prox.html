@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Próximamente - GreenAction4Change</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "primary": "#006b5f", "secondary": "#006591", "primary-container": "#2dd4bf", "background": "#f7f9fb", "on-background": "#191c1e"
+            },
+            "fontFamily": { "display": ["Space Grotesk"], "body-md": ["Lexend"] }
+          }
+        }
+      }
+</script>
+<style>
+      .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.5); }
+      .bg-mesh { background-color: #f7f9fb; background-image: radial-gradient(at 0% 0%, rgba(45, 212, 191, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(63, 216, 110, 0.1) 0px, transparent 50%); }
+      .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+      .modal.show { display: flex; }
+      
+      .floating { animation: floating 3s ease-in-out infinite; }
+      @keyframes floating {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+      }
+</style>
+</head>
+<body class="bg-mesh font-body-md text-on-background min-h-screen flex flex-col">
+
+<!-- MODAL PERFIL -->
+<div id="modal-profile" class="modal">
+    <div class="glass-card max-w-lg w-full p-8 rounded-[2rem] shadow-2xl m-4 relative text-center">
+        <button onclick="closeProfile()" class="absolute top-5 right-5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined">close</span></button>
+        <div class="flex items-center gap-6 text-left mb-8 pb-6 border-b">
+            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-4xl">person</span>
+            </div>
+            <div>
+                <h2 class="font-display text-2xl font-bold text-slate-800" id="prof-nombre-titulo">Usuario</h2>
+                <p class="text-slate-500" id="prof-email-sub">Cargando...</p>
+            </div>
+        </div>
+        <button id="btn-logout-modal" class="w-full py-3 rounded-xl bg-slate-100 text-slate-600 font-bold hover:bg-red-50 hover:text-red-600 transition-colors">Cerrar Sesión</button>
+    </div>
+</div>
+
+<!-- NAVBAR (Idéntico al Index) -->
+<header class="sticky top-0 z-50 flex justify-between items-center px-8 py-3 max-w-7xl mx-auto bg-white/80 backdrop-blur-[20px] rounded-full mt-4 border border-white/50 shadow-lg w-[95%]">
+    <div class="flex items-center gap-4 shrink-0">
+        <img src="img/logo.png" alt="logo" class="w-12 h-12 object-contain">
+        <span class="text-xl font-bold bg-gradient-to-r from-teal-500 to-emerald-400 bg-clip-text text-transparent font-display tracking-tight">GreenAction4Change</span>
+    </div>
+    <nav class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Inicio</a>
+        <a href="index.html#preview-secciones" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Mi Árbol</a>
+        <a href="retos.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Retos</a>
+        <a href="index.html#preview-secciones" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Mapa Verde</a>
+        <a href="ecoaventuras.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">EcoAventuras</a>
+        <a href="index.html#preview-secciones" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Comunidad</a>
+        <a href="index.html#preview-secciones" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Ranking</a>
+        <a href="index.html#preview-secciones" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Recompensas</a>
+    </nav>
+    <div class="flex items-center gap-4 shrink-0">
+        <button id="login-btn-nav" class="text-slate-600 hover:text-teal-500 text-sm font-bold transition-colors whitespace-nowrap">Iniciar Sesión</button>
+        <button id="user-btn" class="bg-primary text-white px-6 py-2 rounded-full text-sm font-bold shadow-md hover:scale-105 transition-all whitespace-nowrap">Registro</button>
+    </div>
+</header>
+
+<!-- CONTENIDO PRÓXIMAMENTE -->
+<main class="flex-grow flex items-center justify-center px-6 py-12">
+    <div class="max-w-3xl w-full text-center space-y-8">
+        <div class="relative inline-block">
+            <div class="w-32 h-32 bg-primary/10 rounded-full flex items-center justify-center mx-auto floating">
+                <span class="material-symbols-outlined text-7xl text-primary">rocket_launch</span>
+            </div>
+            <div class="absolute -top-2 -right-2 w-10 h-10 bg-amber-400 rounded-full flex items-center justify-center shadow-lg animate-bounce">
+                <span class="material-symbols-outlined text-white text-xl font-bold">star</span>
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            <h1 class="font-display text-5xl md:text-6xl font-bold text-slate-800">Esta función <span class="text-primary">vendrá pronto</span></h1>
+            <p class="text-lg text-slate-500 max-w-xl mx-auto leading-relaxed">
+                Estamos trabajando duro para traerte nuevas herramientas de cambio. Muy pronto podrás disfrutar de esta sección y seguir ayudando al planeta.
+            </p>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+            <a href="index.html" class="flex items-center gap-2 px-8 py-3 bg-primary text-white rounded-full font-bold shadow-lg hover:bg-teal-700 transition-all">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Volver al Inicio
+            </a>
+            <div class="px-6 py-3 glass-card rounded-full border-teal-100 text-teal-600 font-bold flex items-center gap-2">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-teal-500"></span>
+                </span>
+                En desarrollo...
+            </div>
+        </div>
+
+        <!-- Decoración -->
+        <div class="grid grid-cols-3 gap-6 pt-12 opacity-50 max-w-md mx-auto grayscale">
+            <div class="flex flex-col items-center gap-2">
+                <div class="w-12 h-12 bg-slate-200 rounded-2xl flex items-center justify-center">
+                    <span class="material-symbols-outlined text-slate-400">psychiatry</span>
+                </div>
+                <div class="h-2 w-16 bg-slate-200 rounded-full"></div>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+                <div class="w-12 h-12 bg-slate-200 rounded-2xl flex items-center justify-center">
+                    <span class="material-symbols-outlined text-slate-400">groups</span>
+                </div>
+                <div class="h-2 w-16 bg-slate-200 rounded-full"></div>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+                <div class="w-12 h-12 bg-slate-200 rounded-2xl flex items-center justify-center">
+                    <span class="material-symbols-outlined text-slate-400">military_tech</span>
+                </div>
+                <div class="h-2 w-16 bg-slate-200 rounded-full"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDo458AGcLeGdXryZXNSoNUPdBV3iCC3BU",
+    authDomain: "greenaction4change.firebaseapp.com",
+    projectId: "greenaction4change",
+    storageBucket: "greenaction4change.firebasestorage.app",
+    messagingSenderId: "643347847296",
+    appId: "1:643347847296:web:0ce28f7ff06c5757286e65"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  onAuthStateChanged(auth, (user) => {
+    const userBtn = document.getElementById('user-btn');
+    const loginNav = document.getElementById('login-btn-nav');
+    if (user) {
+      userBtn.innerText = "Perfil";
+      userBtn.onclick = () => document.getElementById('modal-profile').classList.add('show');
+      document.getElementById('prof-nombre-titulo').innerText = user.displayName || "Usuario";
+      document.getElementById('prof-email-sub').innerText = user.email;
+      loginNav.innerText = "Cerrar Sesión";
+      loginNav.onclick = () => signOut(auth);
+    } else {
+      userBtn.innerText = "Registro";
+      userBtn.onclick = () => window.location.href = 'index.html';
+      loginNav.innerText = "Iniciar Sesión";
+      loginNav.onclick = () => window.location.href = 'index.html';
+    }
+  });
+
+  window.closeProfile = () => document.getElementById('modal-profile').classList.remove('show');
+  document.getElementById('btn-logout-modal').onclick = () => signOut(auth).then(closeProfile);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Recompensas Eco - GreenAction4Change</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        theme: {
+          extend: {
+            "colors": {
+                "primary": "#006b5f", "secondary": "#006591", "accent": "#2dd4bf", "background": "#f7f9fb"
+            },
+            "fontFamily": { "display": ["Space Grotesk"], "body-md": ["Lexend"] }
+          }
+        }
+      }
+</script>
+<style>
+      .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.5); }
+      .coupon-locked { filter: grayscale(1) opacity(0.6); cursor: not-allowed; position: relative; overflow: hidden; }
+      .coupon-locked::after { content: "BLOQUEADO"; position: absolute; top: 10px; right: -30px; background: #64748b; color: white; padding: 5px 40px; transform: rotate(45deg); font-size: 10px; font-weight: bold; }
+      .bg-mesh { background-color: #f7f9fb; background-image: radial-gradient(at 0% 0%, rgba(45, 212, 191, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(63, 216, 110, 0.1) 0px, transparent 50%); }
+</style>
+</head>
+<body class="bg-mesh font-body-md text-slate-800 min-h-screen flex flex-col">
+
+<!-- NAVBAR (Mismo estilo que tus otras pantallas) -->
+<header class="sticky top-0 z-50 flex justify-between items-center px-8 py-3 max-w-7xl mx-auto bg-white/80 backdrop-blur-[20px] rounded-full mt-4 border border-white/50 shadow-lg">
+    <div class="flex items-center gap-4 shrink-0">
+        <img src="img/logo.png" alt="logo" class="w-12 h-12 object-contain">
+        <span class="text-xl font-bold bg-gradient-to-r from-teal-500 to-emerald-400 bg-clip-text text-transparent font-display tracking-tight">GreenAction4Change</span>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Inicio</a>
+        <a href="prox.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Mi Árbol</a>
+        <a href="retos.html" class="text-teal-600 border-b-2 border-teal-500 text-sm font-bold whitespace-nowrap">Retos</a>
+        <a href="prox.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Mapa Verde</a>
+        <a href="ecoaventuras.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">EcoAventuras</a>
+        <a href="comunidad.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Comunidad</a>
+        <a href="ranking.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Ranking</a>
+        <a href="recompensas.html" class="text-slate-600 hover:text-teal-500 transition-colors text-sm font-bold whitespace-nowrap">Recompensas</a>
+    </nav>
+
+    <div class="flex items-center gap-4 shrink-0">
+        <button id="login-btn-nav" onclick="openModal('login')" class="text-slate-600 hover:text-teal-500 text-sm font-bold transition-colors whitespace-nowrap">Iniciar Sesión</button>
+        <button id="user-btn" onclick="openModal('register')" class="bg-primary text-white px-6 py-2 rounded-full text-sm font-bold shadow-md hover:scale-105 transition-all whitespace-nowrap">Registro</button>
+    </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 py-12 w-full flex-grow">
+    <div class="text-center mb-12">
+        <h1 class="font-display text-5xl font-bold text-slate-800 mb-4">Canjea tus <span class="text-primary italic">GreenPoints</span></h1>
+        <p class="text-slate-500 max-w-xl mx-auto">Próximamente podrás usar tus puntos acumulados para obtener beneficios exclusivos con nuestros aliados ecológicos en Panamá.</p>
+    </div>
+
+    <!-- SECCIÓN DE CUPONES -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Cupón 1: Helado -->
+        <div onclick="showUnavailable()" class="coupon-locked glass-card p-8 rounded-[2.5rem] flex flex-col items-center text-center shadow-lg transition-transform hover:scale-95">
+            <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-amber-500 text-4xl">icecream</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-slate-800 mb-2">Helado Gratis</h3>
+            <p class="text-slate-500 text-sm mb-4">Válido en sucursales seleccionadas de Gelatiino.</p>
+            <div class="mt-auto px-6 py-2 bg-slate-200 rounded-full text-xs font-black text-slate-500 uppercase tracking-widest">
+                500 GP
+            </div>
+        </div>
+
+        <!-- Cupón 2: Descuento -->
+        <div onclick="showUnavailable()" class="coupon-locked glass-card p-8 rounded-[2.5rem] flex flex-col items-center text-center shadow-lg transition-transform hover:scale-95">
+            <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-emerald-500 text-4xl">sell</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-slate-800 mb-2">10% de Descuento</h3>
+            <p class="text-slate-500 text-sm mb-4">En productos de limpieza eco-amigables.</p>
+            <div class="mt-auto px-6 py-2 bg-slate-200 rounded-full text-xs font-black text-slate-500 uppercase tracking-widest">
+                300 GP
+            </div>
+        </div>
+
+        <!-- Cupón 3: Cine o Café -->
+        <div onclick="showUnavailable()" class="coupon-locked glass-card p-8 rounded-[2.5rem] flex flex-col items-center text-center shadow-lg transition-transform hover:scale-95">
+            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-blue-500 text-4xl">local_cafe</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-slate-800 mb-2">Café Orgánico</h3>
+            <p class="text-slate-500 text-sm mb-4">Un café gratis en tu próxima visita eco-responsable.</p>
+            <div class="mt-auto px-6 py-2 bg-slate-200 rounded-full text-xs font-black text-slate-500 uppercase tracking-widest">
+                250 GP
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Mensaje inferior -->
+    <div class="mt-16 text-center py-8 px-6 glass-card rounded-3xl border-dashed border-2 border-primary/30">
+        <h4 class="font-bold text-primary mb-2 flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined">construction</span>
+            Bajo Construcción
+        </h4>
+        <p class="text-slate-500 text-sm">Estamos conectando con comercios locales en Panamá para que tus acciones por el clima tengan recompensas reales.</p>
+    </div>
+</main>
+
+<script>
+    function showUnavailable() {
+        alert("¡Aviso! 🍃 Esta función de canje de recompensas no está disponible ahora. Estará habilitada próximamente para todos los Agentes de Cambio.");
+    }
+</script>
+
+</body>
+</html>
